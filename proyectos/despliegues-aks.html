@@ -18,6 +18,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" />
   <link rel="stylesheet" href="../assets/styles.css?v=20261106-simple" />
+  <style>
+    .deployment-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; padding: 0; margin: 0; }
+    .deployment-flow li { position: relative; padding: 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-soft); }
+    .deployment-flow strong { display: block; margin-bottom: 5px; color: var(--prompt); }
+    .deployment-flow span { display: block; font-size: 0.9rem; text-align: start; }
+    .deployment-flow li + li::before { content: ""; position: absolute; left: -14px; top: 50%; width: 8px; border-top: 1px solid var(--accent); }
+    .deployment-case { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .deployment-example { margin-top: 16px; }
+    @media (max-width: 760px) {
+      .deployment-flow, .deployment-case { grid-template-columns: 1fr; gap: 14px; }
+      .deployment-flow li + li::before { top: -11px; left: 24px; width: 0; height: 7px; border-top: 0; border-left: 1px solid var(--accent); }
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -39,7 +52,7 @@
         <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~/proyectos/despliegues-aks</i>$</span>cat README.md</p>
         <p class="kicker">Caso de experiencia laboral</p>
         <h1>Despliegues en AKS con Azure DevOps</h1>
-        <p class="lead">Diseñé e implementé automatizaciones con Azure DevOps para ejecutar despliegues en AKS con validaciones, revisión y trazabilidad. Este caso explica las decisiones técnicas y los problemas que resolví, sin exponer código ni información interna.</p>
+        <p class="lead">Implementé automatización de despliegues en Azure DevOps para preparar imágenes, actualizar instancias en AKS y revisar el resultado de cada cambio.</p>
         <div class="project-actions doc-actions">
           <a class="button secondary" href="../proyectos.html">Volver a proyectos</a>
         </div>
@@ -48,151 +61,54 @@
 
     <section class="section" aria-labelledby="problem-title">
       <div class="section-header compact-header">
-        <p class="kicker">El desafío</p>
-        <h2 id="problem-title">De tareas manuales a un proceso más ordenado</h2>
-        <p>En la operación de aplicaciones sobre Kubernetes, tareas como publicar una versión, preparar una nueva instancia o volver a una versión anterior requerían ejecutar scripts manualmente. Cada cambio exigía identificar el destino correcto, seleccionar la versión y revisar el resultado. Al depender de pasos repetidos desde un equipo, era más difícil mantener un proceso consistente y saber después qué se había ejecutado.</p>
+        <h2 id="problem-title">Del script manual a un despliegue revisable</h2>
+        <p>Publicar una versión, actualizar instancias y recuperar cambios requería coordinar scripts desde una estación de trabajo. Diseñé pipelines en Azure DevOps y scripts en PowerShell para centralizar esas operaciones y dejar un registro de la imagen, el plan, las omisiones y los resultados por instancia.</p>
+        <p>Las mejoras recientes permiten revisar cambios de Helm aunque la imagen siga igual, omitir instancias sin cambios y registrar los resultados de cada lote. El flujo también contempla recuperación de imagen o revisión Helm, según el cambio que se necesite revertir.</p>
       </div>
     </section>
 
     <section class="section" aria-labelledby="arch-title">
       <div class="section-header compact-header">
-        <p class="kicker">La solución</p>
-        <h2 id="arch-title">Automatización con puntos de control</h2>
-        <p>El objetivo fue convertir esas tareas en un proceso repetible y revisable. Diseñé pipelines en Azure DevOps y scripts de PowerShell que integran el registro de imágenes, Helm y herramientas de Kubernetes para preparar y ejecutar cambios en AKS. La solución permite simular un cambio, revisar el plan y ejecutar la aplicación por separado, con aprobación y registro.</p>
+        <h2 id="arch-title">De la imagen a la comprobación en AKS</h2>
       </div>
       <figure class="diagram">
-        <svg viewBox="0 0 920 190" role="img" aria-labelledby="arch-svg-title arch-svg-desc">
-          <title id="arch-svg-title">Flujo conceptual de despliegue</title>
-          <desc id="arch-svg-desc">Un cambio pasa por automatización, revisión y despliegue en AKS. Es una representación conceptual, no un diagrama de la infraestructura real.</desc>
-          <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path class="d-arrow" d="M0,0 L10,5 L0,10 z"/></marker></defs>
-          <rect class="d-box" x="20" y="55" width="170" height="70" rx="6"/>
-          <text class="d-title" x="105" y="96" text-anchor="middle">Cambio</text>
-          <rect class="d-box-accent" x="250" y="55" width="190" height="70" rx="6"/>
-          <text class="d-title" x="345" y="86" text-anchor="middle">Automatización</text>
-          <text class="d-text" x="345" y="107" text-anchor="middle">Azure DevOps</text>
-          <rect class="d-box-warn" x="500" y="55" width="160" height="70" rx="6"/>
-          <text class="d-title" x="580" y="96" text-anchor="middle">Revisión</text>
-          <rect class="d-box-prompt" x="720" y="55" width="180" height="70" rx="6"/>
-          <text class="d-title" x="810" y="86" text-anchor="middle">Despliegue</text>
-          <text class="d-text" x="810" y="107" text-anchor="middle">AKS / Helm</text>
-          <path class="d-line" d="M190,90 L248,90" marker-end="url(#ar)"/>
-          <path class="d-line" d="M440,90 L498,90" marker-end="url(#ar)"/>
-          <path class="d-line" d="M660,90 L718,90" marker-end="url(#ar)"/>
-        </svg>
-        <figcaption>Flujo conceptual simplificado; no representa la arquitectura interna.</figcaption>
+        <ol class="deployment-flow">
+          <li><strong>Preparar la imagen</strong><span>Construir y publicar en Azure Container Registry. Registrar el tag y el digest.</span></li>
+          <li><strong>Revisar el cambio</strong><span>Seleccionar imagen e instancias. Simular cuando corresponda y revisar el plan.</span></li>
+          <li><strong>Aplicar en AKS</strong><span>Autorizar el cambio en producción. Helm aplica el despliegue individual o por lotes.</span></li>
+          <li><strong>Comprobar el resultado</strong><span>Revisar el estado técnico por instancia. El equipo valida el flujo de negocio.</span></li>
+        </ol>
+        <figcaption>Flujo conceptual de una actualización. La publicación de la imagen es una operación aparte.</figcaption>
       </figure>
+      <p class="deployment-example">Si la imagen ya existe, el flujo comienza en la revisión. Un cambio de configuración puede reutilizarla. En una recuperación, el destino sale del historial de Helm. Cuando se aplica una actualización, la ejecución vuelve a comprobar el estado y la versión previstos antes del cambio.</p>
     </section>
-
-    <section class="section" aria-labelledby="mock-title">
-      <div class="split-visual">
-        <div class="section-header compact-header">
-          <p class="kicker">Ejemplo ilustrativo</p>
-          <h2 id="mock-title">Una operación preparada para ser revisada</h2>
-          <p>En vez de depender de comandos escritos para cada cambio, el operador selecciona las opciones y puede revisar qué se propone hacer. La simulación permite revisar el plan antes de decidir si se inicia una ejecución separada para aplicar el cambio.</p>
-          <p>Los parámetros, nombres y estados de esta maqueta son inventados. No muestra una pantalla ni registros de la empresa.</p>
-        </div>
-        <figure class="diagram">
-          <div class="mock-form" aria-label="Maqueta no interactiva de despliegue">
-            <div class="mock-form-head">Preparar despliegue <span aria-hidden="true"> · </span> ejemplo</div>
-            <div class="mock-form-body">
-              <div class="mock-field"><span>Aplicación</span><div class="mock-select">servicio-ejemplo</div></div>
-              <div class="mock-field"><span>Versión</span><div class="mock-select">v2.1.0</div></div>
-              <div class="mock-field"><span>Modo</span><div class="mock-checks"><i class="on">Simulación</i><i>Aplicación</i></div></div>
-              <div class="mock-field"><span>Primera ejecución</span><div class="mock-select">Simular → revisar plan</div></div>
-              <div class="mock-field"><span>Para aplicar</span><div class="mock-select">Nueva ejecución → revisión</div></div>
-              <span class="mock-run">Vista de ejemplo</span>
-            </div>
-          </div>
-          <figcaption>Representación conceptual; no ejecuta operaciones ni corresponde a datos reales.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="scope-title">
-      <div class="section-header compact-header">
-        <p class="kicker">Alcance</p>
-        <h2 id="scope-title">Qué permite hacer la solución</h2>
-        <p>El trabajo abarcó distintas etapas del ciclo de despliegue, desde preparar una versión hasta apoyar su recuperación. Estas capacidades se presentan agrupadas para explicar el alcance sin reproducir la configuración interna.</p>
-      </div>
-      <div class="pipeline-grid">
-        <article><h3>Preparar una versión</h3><p>Automatizar la construcción y publicación de imágenes de aplicación en un registro de contenedores para tener una versión disponible para desplegar.</p></article>
-        <article><h3>Desplegar y actualizar</h3><p>Apoyar la creación y actualización de instancias en Kubernetes, usando Helm y parámetros validados para seleccionar el cambio que se quiere realizar.</p></article>
-        <article><h3>Recuperar una versión</h3><p>Apoyar el retorno a una imagen anterior cuando sea necesario, con comprobaciones para identificar si el cambio solicitado tiene sentido.</p></article>
-      </div>
-    </section>
-
-
 
     <section class="section" aria-labelledby="example-title">
       <div class="section-header compact-header">
-        <p class="kicker">Decisión técnica</p>
-        <h2 id="example-title">Una recuperación debe cambiar algo</h2>
-        <p>Detecté un caso en que dos revisiones consecutivas de Helm podían apuntar a la misma imagen. Volver a la revisión anterior no necesariamente recuperaba la versión esperada.</p>
-        <p>Mejoré la selección para buscar una revisión con una imagen distinta y agregué una prueba para ese escenario. También reforcé las validaciones para detectar operaciones que no producirían el cambio esperado.</p>
+        <h2 id="example-title">Misma imagen, dos resultados posibles</h2>
+        <p>Un cambio en los límites de memoria puede requerir un despliegue aunque la imagen sea la misma. Ajusté la decisión del pipeline para comparar el manifiesto generado por Helm con el de la revisión activa antes de decidir si aplica el cambio.</p>
       </div>
       <figure class="diagram">
-        <svg viewBox="0 0 880 190" role="img" aria-labelledby="example-svg-title example-svg-desc">
-          <title id="example-svg-title">Ejemplo de revisiones de Helm</title>
-          <desc id="example-svg-desc">Una revisión activa y la anterior usan la misma imagen; una revisión más antigua usa una imagen diferente. Los valores son ficticios.</desc>
-          <rect class="d-box-accent" x="35" y="45" width="220" height="75" rx="6"/>
-          <text class="d-title" x="145" y="75" text-anchor="middle">Revisión activa</text>
-          <text class="d-text" x="145" y="100" text-anchor="middle">imagen v2</text>
-          <rect class="d-box-warn" x="330" y="45" width="220" height="75" rx="6"/>
-          <text class="d-title" x="440" y="75" text-anchor="middle">Revisión anterior</text>
-          <text class="d-text" x="440" y="100" text-anchor="middle">imagen v2</text>
-          <rect class="d-box-prompt" x="625" y="45" width="220" height="75" rx="6"/>
-          <text class="d-title" x="735" y="75" text-anchor="middle">Revisión previa</text>
-          <text class="d-text" x="735" y="100" text-anchor="middle">imagen v1</text>
-          <text class="d-label" x="440" y="155" text-anchor="middle">Buscar una imagen distinta, no solo la revisión anterior</text>
-        </svg>
-        <figcaption>Ejemplo ilustrativo con versiones ficticias.</figcaption>
+        <div class="pipeline-grid deployment-case">
+          <article><h3>Instancia A</h3><p>Conserva la imagen v2.1.0 y cambia su límite de memoria. Primero se simula el cambio. Al aplicar, se actualiza la configuración y se verifica el despliegue.</p></article>
+          <article><h3>Instancia B</h3><p>Conserva la imagen v2.1.0 y el manifiesto es equivalente al activo. El pipeline registra que se omitió y evita el reinicio.</p></article>
+        </div>
+        <figcaption>Ejemplo ilustrativo con instancias y versión ficticias. Los estados describen el comportamiento esperado.</figcaption>
       </figure>
-    </section>
-    <section class="section" aria-labelledby="contribution-title">
-      <div class="section-header compact-header">
-        <p class="kicker">Mi aporte</p>
-        <h2 id="contribution-title">Cómo preparé los despliegues</h2>
-        <p>Trabajé en la automatización y en los controles que permiten revisar un cambio antes de ejecutarlo.</p>
-      </div>
-      <div class="pipeline-grid">
-        <article><h3>Parámetros y validación</h3><p>Organicé la selección del destino y la versión con opciones predefinidas y validaciones previas, para reducir errores al ingresar datos.</p></article>
-        <article><h3>Revisión antes de aplicar</h3><p>Incorporé una simulación para revisar el cambio. La aplicación se inicia por separado y contempla aprobación y comprobaciones previas.</p></article>
-        <article><h3>Registro y seguimiento</h3><p>Las ejecuciones conservan información sobre el plan y el resultado, facilitando la revisión posterior y el diagnóstico de errores.</p></article>
-        <article><h3>Manejo de errores</h3><p>Agregué comprobaciones para detener operaciones que no cumplen las condiciones esperadas y comunicar los fallos durante la ejecución.</p></article>
-        <article><h3>Acceso controlado</h3><p>Consideré permisos acotados para las tareas de automatización y la protección de credenciales usadas por las integraciones.</p></article>
-        <article><h3>Recuperación</h3><p>Revisé escenarios de retorno a versiones anteriores y sus límites, considerando que una reversión de imagen no recupera datos.</p></article>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="dev-title">
-      <div class="section-header compact-header">
-        <p class="kicker">Integración</p>
-        <h2 id="dev-title">Desarrollo y producción tienen necesidades distintas</h2>
-        <p>Para desarrollo creé un workflow de GitHub Actions que inicia un pipeline de Azure DevOps y comunica si su ejecución falla. Para operaciones en producción preparé flujos de ejecución manual con revisión y aprobación.</p>
-      </div>
-    </section>
-
-    <section class="section" aria-labelledby="result-title">
-      <div class="section-header compact-header">
-        <p class="kicker">Resultado</p>
-        <h2 id="result-title">Un proceso más fácil de revisar y repetir</h2>
-        <p>El trabajo permitió desarrollar automatizaciones centralizadas para tareas que antes se ejecutaban manualmente, con una forma de revisar los cambios y consultar sus resultados. No se presentan cifras de reducción de tiempo o errores.</p>
-        <p>En la implementación combiné desarrollo de scripts, integración de herramientas, revisión de fallos y pruebas de escenarios específicos. El valor del caso está tanto en automatizar como en considerar la operación y la recuperación.</p>
-      </div>
     </section>
 
     <section class="section" aria-labelledby="limits-title">
       <div class="section-header compact-header">
-        <p class="kicker">Validación y alcance</p>
-        <h2 id="limits-title">Automatizar no reemplaza la validación funcional</h2>
+        <h2 id="limits-title">Evidencia y límites</h2>
       </div>
       <ul class="learning-list">
-        <li><strong>Pruebas locales:</strong> desarrollé pruebas para scripts y escenarios de error, incluido el caso de recuperación descrito arriba. Las pruebas con servicios simulados no validan por sí solas el comportamiento en AKS.</li>
-        <li><strong>Validación en el entorno:</strong> la ejecución del pipeline y la disponibilidad de los recursos no confirman por sí solas que la aplicación funcione correctamente; se requiere una comprobación funcional posterior.</li>
-        <li><strong>Recuperación:</strong> volver a una imagen anterior no revierte los datos. La recuperación debe considerar también el estado de la aplicación.</li>
-        <li><strong>Código privado:</strong> este es un caso de experiencia laboral; no publico el repositorio ni detalles internos. Los diagramas son conceptuales.</li>
+        <li><strong>Pruebas locales.</strong> Probé la lógica de los scripts con servicios simulados, incluidos los casos de omisión y recuperación. El selector de rama del chart para preproducción quedó publicado y pasó controles locales.</li>
+        <li><strong>Pruebas en el entorno.</strong> Una actualización individual se ejecutó en un entorno de pruebas con verificación de imagen y disponibilidad en AKS. Queda por documentar la ejecución del selector de chart y del paso que agrega o retira sondas automáticamente al cambiar el estado de una instancia.</li>
+        <li><strong>Uso en producción.</strong> Los informes internos registran altas y actualizaciones individuales y por lotes. El resultado técnico reúne estados por instancia. La validación funcional de la aplicación y del punto de venta se registra aparte y se confirma según la evidencia de cada cambio.</li>
+        <li><strong>Alcance de la automatización.</strong> GitHub Actions está configurado para iniciar el flujo de una instancia de desarrollo desde su rama. En Azure DevOps se verificó una ejecución exitosa de publicación y actualización de esa instancia. Los cambios productivos se inician manualmente y pasan por aprobación. La recuperación de Helm cubre imagen o configuración, según el modo, y deja la restauración de datos a un procedimiento independiente.</li>
       </ul>
     </section>
+
 
     <section class="section" aria-label="Tecnologías">
       <div class="section-header compact-header">
