@@ -19,16 +19,52 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" />
   <link rel="stylesheet" href="../assets/styles.css?v=20261106-simple" />
   <style>
+    .case-overview { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 24px 0 0; }
+    .case-overview > div { padding: 14px 16px; border-left: 2px solid var(--accent); background: var(--surface-soft); }
+    .case-overview dt { color: var(--prompt); font: 700 0.95rem "Ubuntu Mono", monospace; }
+    .case-overview dd { margin: 4px 0 0; }
+    .case-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .case-grid article { padding: 18px; }
+    .case-grid article p { font-size: 0.95rem; }
     .deployment-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; padding: 0; margin: 0; }
     .deployment-flow li { position: relative; padding: 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-soft); }
     .deployment-flow strong { display: block; margin-bottom: 5px; color: var(--prompt); }
     .deployment-flow span { display: block; font-size: 0.9rem; text-align: start; }
-    .deployment-flow li + li::before { content: ""; position: absolute; left: -14px; top: 50%; width: 8px; border-top: 1px solid var(--accent); }
-    .deployment-case { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .deployment-example { margin-top: 16px; }
+    .deployment-flow li + li::before { content: ""; position: absolute; left: -14px; top: calc(50% - 3px); width: 6px; height: 6px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); }
+    .case-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
+    .case-notes h3 { margin-bottom: 5px; }
+    .case-notes p { margin: 0; }
+    .case-evidence { margin-top: 20px; }
     @media (max-width: 760px) {
-      .deployment-flow, .deployment-case { grid-template-columns: 1fr; gap: 14px; }
-      .deployment-flow li + li::before { top: -11px; left: 24px; width: 0; height: 7px; border-top: 0; border-left: 1px solid var(--accent); }
+      .deployment-flow, .case-grid, .case-notes, .case-overview { grid-template-columns: 1fr; gap: 14px; }
+      .deployment-flow li + li::before { top: -12px; left: 24px; transform: rotate(135deg); }
+    }
+    .flow-path { margin: 20px 0 0; }
+    .flow-path > div, .flow-gate { padding: 14px 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-soft); }
+    .flow-gate { margin-top: 15px; color: var(--prompt); }
+    .flow-path dt, .flow-path dd { margin: 0; }
+    .flow-path dd { margin-top: 4px; }
+    .flow-outcome { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+    .flow-outcome strong { display: block; color: var(--accent); }
+    .operation-check { margin-top: 10px !important; border-top: 1px solid var(--line-strong); padding-top: 10px; }
+    .case-notes > * { min-width: 0; }
+    @media (max-width: 760px) { .flow-outcome { grid-template-columns: 1fr; } }
+    .case-result { margin: 24px 0 0; padding: 16px 18px; border: 1px solid var(--line-strong); border-left: 3px solid var(--prompt); border-radius: 6px; background: var(--surface-soft); }
+    .case-result strong { color: var(--prompt); }
+    .case-report { padding: 0; overflow: hidden; }
+    .case-report-head { padding: 16px 20px; background: var(--surface-soft); border-bottom: 1px solid var(--line-strong); }
+    .case-report-head strong { display: block; }
+    .case-report-head span { font-size: 0.9rem; color: var(--accent); }
+    .case-report dl { margin: 0; }
+    .case-report dl > div { display: grid; grid-template-columns: minmax(155px, 0.65fr) 2fr; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--line-strong); }
+    .case-report dt { font-weight: 700; }
+    .case-report dd { margin: 0; }
+    .report-ok { color: var(--prompt); }
+    .report-skip { color: var(--accent); }
+    .report-review { color: var(--planned); }
+    .case-report figcaption { margin: 0; padding: 14px 20px; }
+    @media (max-width: 600px) {
+      .case-report dl > div { grid-template-columns: 1fr; gap: 3px; }
     }
   </style>
 </head>
@@ -52,7 +88,8 @@
         <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~/proyectos/despliegues-aks</i>$</span>cat README.md</p>
         <p class="kicker">Caso de experiencia laboral</p>
         <h1>Despliegues en AKS con Azure DevOps</h1>
-        <p class="lead">Implementé automatización de despliegues en Azure DevOps para preparar imágenes, actualizar instancias en AKS y revisar el resultado de cada cambio.</p>
+        <p class="lead">Diseñé e implementé la automatización de despliegues para una aplicación operada en múltiples instancias de AKS. Pasé de coordinar scripts locales a preparar imágenes, desplegar por tandas y recuperar cambios desde Azure DevOps, con un registro verificable por instancia.</p>
+        <p class="case-result"><strong>Uso en producción.</strong> Actualizaciones por lotes de decenas de instancias, con comprobación técnica y resultado individual.</p>
         <div class="project-actions doc-actions">
           <a class="button secondary" href="../proyectos.html">Volver a proyectos</a>
         </div>
@@ -61,52 +98,95 @@
 
     <section class="section" aria-labelledby="problem-title">
       <div class="section-header compact-header">
-        <h2 id="problem-title">Del script manual a un despliegue revisable</h2>
-        <p>Publicar una versión, actualizar instancias y recuperar cambios requería coordinar scripts desde una estación de trabajo. Diseñé pipelines en Azure DevOps y scripts en PowerShell para centralizar esas operaciones y dejar un registro de la imagen, el plan, las omisiones y los resultados por instancia.</p>
-        <p>Las mejoras recientes permiten revisar cambios de Helm aunque la imagen siga igual, omitir instancias sin cambios y registrar los resultados de cada lote. El flujo también contempla recuperación de imagen o revisión Helm, según el cambio que se necesite revertir.</p>
+        <h2 id="problem-title">Qué cambié en la operación</h2>
+        <p>Cada instancia de la aplicación podía tener una versión, configuración o estado distinto. Antes, el operador coordinaba scripts desde su equipo, verificaba destinos y reunía la evidencia después de cada cambio. En una actualización por lotes, eso hacía más difícil saber qué se había aplicado, qué se había omitido y desde dónde retomar.</p>
+        <p>Construí pipelines YAML y scripts PowerShell reutilizables para que el operador pueda elegir destinos desde un catálogo, revisar el plan y aplicar bajo los controles del entorno. La automatización consulta el estado vigente y reúne las comprobaciones técnicas que antes había que buscar por separado.</p>
       </div>
+      <dl class="case-overview">
+        <div><dt>Mi aporte</dt><dd>Diseño de flujos, implementación de scripts, pruebas de escenarios y documentación operativa.</dd></div>
+        <div><dt>Qué se automatizó</dt><dd>Preparar imágenes y catálogos, ejecutar cambios individuales o por tandas y generar la evidencia para el cierre.</dd></div>
+      </dl>
     </section>
 
     <section class="section" aria-labelledby="arch-title">
       <div class="section-header compact-header">
-        <h2 id="arch-title">De la imagen a la comprobación en AKS</h2>
+        <h2 id="arch-title">Cómo se despliega una versión</h2>
+        <p>El recorrido habitual empieza con una instancia piloto. Después de la comprobación funcional, se amplía el despliegue por lotes. Cada aplicación vuelve a validar su plan con el estado vigente.</p>
       </div>
       <figure class="diagram">
-        <ol class="deployment-flow">
-          <li><strong>Preparar la imagen</strong><span>Construir y publicar en Azure Container Registry. Registrar el tag y el digest.</span></li>
-          <li><strong>Revisar el cambio</strong><span>Seleccionar imagen e instancias. Simular cuando corresponda y revisar el plan.</span></li>
-          <li><strong>Aplicar en AKS</strong><span>Autorizar el cambio en producción. Helm aplica el despliegue individual o por lotes.</span></li>
-          <li><strong>Comprobar el resultado</strong><span>Revisar el estado técnico por instancia. El equipo valida el flujo de negocio.</span></li>
+        <ol class="deployment-flow" role="list">
+          <li><strong>Construir y publicar</strong><span>GitHub aporta el código. Azure DevOps construye la imagen, la publica en Azure Container Registry y registra el digest.</span></li>
+          <li><strong>Definir el alcance</strong><span>El operador elige instancias, imagen y versión del chart de Helm.</span></li>
+          <li><strong>Preparar el plan</strong><span>Leer la revisión Helm, la imagen y las réplicas. Preparar el cambio y someter el lote productivo a aprobación.</span></li>
+          <li><strong>Verificar antes de aplicar</strong><span>Volver a comprobar el estado de las instancias, la imagen y la configuración basándose en el plan.</span></li>
         </ol>
-        <figcaption>Flujo conceptual de una actualización. La publicación de la imagen es una operación aparte.</figcaption>
+        <div class="flow-gate"><strong>↓ Decisión por instancia</strong></div>
+        <dl class="flow-path flow-outcome">
+          <div><dt><strong>Cambio elegible</strong></dt><dd>Aplicar con Helm. Comprobar que el Deployment queda disponible y que ejecuta la imagen prevista.</dd></div>
+          <div><dt><strong>Sin diferencias</strong></dt><dd>Conservar la instancia actual y registrar la omisión.</dd></div>
+          <div><dt><strong>Plan desactualizado</strong></dt><dd>Detener la aplicación afectada y revisar el estado antes de preparar otro plan.</dd></div>
+        </dl>
+        <figcaption>El resumen permite revisar los cambios aplicados y las omisiones. La comprobación funcional del piloto se hace antes de ampliar el despliegue.</figcaption>
       </figure>
-      <p class="deployment-example">Si la imagen ya existe, el flujo comienza en la revisión. Un cambio de configuración puede reutilizarla. En una recuperación, el destino sale del historial de Helm. Cuando se aplica una actualización, la ejecución vuelve a comprobar el estado y la versión previstos antes del cambio.</p>
+      <div class="case-notes">
+        <div><h3>Actualización manual</h3><p>Si la imagen ya está publicada, se parte desde la preparación del cambio. La simulación se ejecuta por separado. En producción el lote deja un plan para revisar antes de aprobar.</p></div>
+        <div><h3>Desarrollo automatizado</h3><p>Configuré GitHub Actions para iniciar en Azure DevOps el flujo de una instancia de desarrollo cuando cambia su rama. Azure DevOps construye, publica y despliega esa revisión. Los cambios productivos se inician manualmente.</p></div>
+      </div>
     </section>
 
     <section class="section" aria-labelledby="example-title">
       <div class="section-header compact-header">
-        <h2 id="example-title">Misma imagen, dos resultados posibles</h2>
-        <p>Un cambio en los límites de memoria puede requerir un despliegue aunque la imagen sea la misma. Ajusté la decisión del pipeline para comparar el manifiesto generado por Helm con el de la revisión activa antes de decidir si aplica el cambio.</p>
+        <h2 id="example-title">Cómo convertí un lote en decisiones por instancia</h2>
+        <p>El pipeline anterior podía dar por resuelta una actualización cuando coincidía el tag de la imagen. Eso dejaba fuera cambios de configuración, como un nuevo límite de memoria. Añadí una comparación del manifiesto generado por Helm con la revisión instalada para decidir si había un cambio que aplicar.</p>
+        <p>También incorporé un corte entre tandas. Si una actualización falla, terminan las operaciones que ya empezaron y se detienen las tandas siguientes. El resultado distingue qué quedó pendiente y dónde revisar primero.</p>
       </div>
-      <figure class="diagram">
-        <div class="pipeline-grid deployment-case">
-          <article><h3>Instancia A</h3><p>Conserva la imagen v2.1.0 y cambia su límite de memoria. Primero se simula el cambio. Al aplicar, se actualiza la configuración y se verifica el despliegue.</p></article>
-          <article><h3>Instancia B</h3><p>Conserva la imagen v2.1.0 y el manifiesto es equivalente al activo. El pipeline registra que se omitió y evita el reinicio.</p></article>
+      <figure class="diagram case-report">
+        <div class="case-report-head">
+          <strong>Resumen de un lote en Azure DevOps</strong>
+          <span>Ejemplo ilustrativo con cuatro instancias ficticias</span>
         </div>
-        <figcaption>Ejemplo ilustrativo con instancias y versión ficticias. Los estados describen el comportamiento esperado.</figcaption>
+        <dl>
+          <div><dt class="report-ok">A · Aplicada</dt><dd>La imagen se mantuvo. Helm aplicó el nuevo límite de memoria y el Deployment quedó disponible.</dd></div>
+          <div><dt class="report-skip">B · Omitida</dt><dd>Misma imagen y manifiesto equivalente. La instancia conservó su pod actual.</dd></div>
+          <div><dt class="report-review">C · Requiere revisión</dt><dd>La actualización falló. El operador revisa el estado de Helm y del Deployment antes de reintentar o recuperar.</dd></div>
+          <div><dt>D · Sin ejecutar</dt><dd>Estaba en una tanda posterior y quedó pendiente al detener el lote.</dd></div>
+        </dl>
+        <figcaption>La corrida registra imagen y digest, commits, resultado por instancia y motivo de las omisiones. Esta maqueta usa datos inventados.</figcaption>
       </figure>
+      <div class="case-notes">
+        <div><h3>Si hay que recuperar</h3><p>Dos revisiones Helm consecutivas pueden usar la misma imagen. Ajusté la recuperación para buscar una imagen histórica distinta cuando hay que volver atrás en el código. El modo de revisión completa restaura la configuración gestionada por Helm para esa revisión.</p></div>
+        <div><h3>Si hay que cerrar el cambio</h3><p>El resumen permite revisar qué quedó aplicado y qué requiere seguimiento. La disponibilidad del Deployment se verifica en el pipeline. El equipo comprueba por separado el punto de venta y sus integraciones.</p></div>
+      </div>
     </section>
+
+
+    <section class="section" aria-labelledby="work-title">
+      <div class="section-header compact-header">
+        <h2 id="work-title">Qué construí y cómo se usa</h2>
+        <p>Organicé el trabajo en operaciones que el equipo puede ejecutar por separado. Cada una tiene entradas, controles y un resultado para revisar.</p>
+      </div>
+      <div class="pipeline-grid case-grid">
+        <article><h3>Construcción y publicación</h3><p>Automaticé la construcción desde una revisión del código, la publicación en ACR y la actualización de las versiones disponibles en los formularios. El equipo puede preparar una imagen y decidir por separado cuándo desplegarla.</p><p class="operation-check"><strong>Qué queda registrado.</strong> Revisión de origen, imagen publicada y digest consultado en el registro.</p></article>
+        <article><h3>Inventario y catálogos</h3><p>Implementé un inventario que cruza los releases de Helm, el estado de los Deployments y las imágenes del registro. Ese estado alimenta los desplegables, incluidas listas distintas para suspender y reactivar.</p><p class="operation-check"><strong>Qué problema resuelve.</strong> Permite reconciliar el catálogo si una instancia cambió fuera de los pipelines.</p></article>
+        <article><h3>Alta, suspensión y reactivación</h3><p>Configuré el alta para instalar con Helm, comprobar el arranque y verificar un reinicio posterior a la inicialización. Implementé suspensión y reactivación persistentes en Helm para que un despliegue posterior respete el estado deseado.</p></article>
+        <article><h3>Actualizaciones y control de lotes</h3><p>Preparé el flujo individual para el piloto y el de lotes para aplicar de forma gradual. El plan registra el origen de cada instancia, detecta exclusiones y acota la concurrencia.</p><p class="operation-check"><strong>Controles.</strong> Simulación independiente, revisión del plan, aprobación en producción y comprobación posterior.</p></article>
+        <article><h3>Recuperación</h3><p>Separé la recuperación de una imagen anterior del retorno a una revisión completa de Helm. La primera busca una imagen histórica distinta de la actual. La segunda restaura la configuración gestionada por Helm para esa revisión.</p><p class="operation-check"><strong>Límite.</strong> Los datos y las migraciones de la aplicación tienen un procedimiento de recuperación aparte.</p></article>
+        <article><h3>Control y trazabilidad</h3><p>Incorporé aprobación para los cambios en producción y un resumen por instancia para preparar el cierre.</p><p class="operation-check"><strong>Para el cierre.</strong> El resultado vincula la versión, el digest y los commits con el estado de cada instancia.</p></article>
+      </div>
+    </section>
+
 
     <section class="section" aria-labelledby="limits-title">
       <div class="section-header compact-header">
-        <h2 id="limits-title">Evidencia y límites</h2>
+        <h2 id="limits-title">Qué se comprobó</h2>
       </div>
       <ul class="learning-list">
-        <li><strong>Pruebas locales.</strong> Probé la lógica de los scripts con servicios simulados, incluidos los casos de omisión y recuperación. El selector de rama del chart para preproducción quedó publicado y pasó controles locales.</li>
-        <li><strong>Pruebas en el entorno.</strong> Una actualización individual se ejecutó en un entorno de pruebas con verificación de imagen y disponibilidad en AKS. Queda por documentar la ejecución del selector de chart y del paso que agrega o retira sondas automáticamente al cambiar el estado de una instancia.</li>
-        <li><strong>Uso en producción.</strong> Los informes internos registran altas y actualizaciones individuales y por lotes. El resultado técnico reúne estados por instancia. La validación funcional de la aplicación y del punto de venta se registra aparte y se confirma según la evidencia de cada cambio.</li>
-        <li><strong>Alcance de la automatización.</strong> GitHub Actions está configurado para iniciar el flujo de una instancia de desarrollo desde su rama. En Azure DevOps se verificó una ejecución exitosa de publicación y actualización de esa instancia. Los cambios productivos se inician manualmente y pasan por aprobación. La recuperación de Helm cubre imagen o configuración, según el modo, y deja la restauración de datos a un procedimiento independiente.</li>
+        <li><strong>Producción.</strong> Las corridas y los informes revisados registran altas y actualizaciones individuales y por lotes. En una actualización por lotes de decenas de instancias, el resumen confirmó el resultado técnico de cada destino.</li>
+        <li><strong>Desarrollo y pruebas.</strong> GitHub Actions quedó configurado para iniciar el flujo de desarrollo. La evidencia revisada acredita una ejecución exitosa de publicación y actualización en Azure DevOps. También se comprobó la imagen y la disponibilidad en una actualización individual del entorno de pruebas.</li>
+        <li><strong>Pruebas locales y pendientes.</strong> Las pruebas simuladas cubrieron comparaciones de configuración, omisiones y recuperación. Algunas mejoras recientes de selección del chart y monitoreo tienen comprobaciones locales y siguen pendientes de acreditar en ejecución.</li>
+        <li><strong>Validación funcional.</strong> Una imagen verificada y un pod disponible acreditan el estado técnico. El funcionamiento del punto de venta y sus integraciones se comprueba por separado. Los informes revisados dejan esa validación pendiente donde falta evidencia.</li>
       </ul>
+      <p class="case-evidence">Caso laboral presentado con diagramas y ejemplos propios. El código, la configuración y los registros de la empresa se mantienen privados.</p>
     </section>
 
 
