@@ -31,9 +31,14 @@
     .deployment-flow strong { display: block; margin-bottom: 5px; color: var(--prompt); }
     .deployment-flow span { display: block; font-size: 0.9rem; text-align: start; }
     .deployment-flow li + li::before { content: ""; position: absolute; left: -14px; top: calc(50% - 3px); width: 6px; height: 6px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); }
-    .case-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 20px; }
-    .case-notes h3 { margin-bottom: 5px; }
+    .case-notes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 30px); margin-top: clamp(24px, 4vw, 36px); }
+    .case-notes h3 { margin: 0 0 8px; }
     .case-notes p { margin: 0; }
+    .diagram + .deployment-example { margin-top: clamp(28px, 5vw, 48px); }
+    .deployment-example h3 { margin: 0 0 8px; }
+    .deployment-example + .command-block { margin-top: 16px; }
+    .deployment-example + .command-block code { font-size: clamp(0.8rem, 1.2vw, 1rem); line-height: 1.65; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .deployment-example p { text-align: left; }
     .case-evidence { margin-top: 20px; }
     @media (max-width: 760px) {
       .deployment-flow, .case-grid, .case-notes, .case-overview { grid-template-columns: 1fr; gap: 14px; }
@@ -159,6 +164,39 @@
       </div>
     </section>
 
+
+    <section class="section" aria-labelledby="plan-title">
+      <div class="section-header compact-header">
+        <h2 id="plan-title">Cómo decide el pipeline qué actualizar</h2>
+        <p>Incluso si el tag de la imagen sigue igual, una modificación del chart puede cambiar la configuración de una instancia.</p>
+      </div>
+      <figure class="diagram">
+        <ol class="deployment-flow">
+          <li><strong>Preparar el plan</strong><span>Identificar la imagen por su digest y revisar los destinos.</span></li>
+          <li><strong>Revisar el estado</strong><span>Volver a consultar la revisión de Helm antes de aplicar.</span></li>
+          <li><strong>Comparar manifiestos</strong><span>Contrastar la configuración propuesta con la instalada.</span></li>
+          <li><strong>Actuar por instancia</strong><span>Si difiere, actualizar. Si es equivalente, registrar la omisión.</span></li>
+        </ol>
+        <figcaption>Flujo conceptual de una actualización por lotes.</figcaption>
+      </figure>
+
+      <div class="section-header compact-header deployment-example">
+        <h3>Qué ve el operador al cerrar el lote</h3>
+        <p>La salida de ejemplo muestra cómo distinguir los cambios aplicados de los destinos que requieren seguimiento.</p>
+      </div>
+      <pre class="command-block" data-label="Consola ilustrativa · datos ficticios"><code>Imagen solicitada: v2.1.0
+
+TANDA 1
+demo-a   <strong class="report-ok">APLICADO</strong>    Límite de memoria actualizado
+demo-b   <strong class="report-skip">OMITIDO</strong>     Manifiesto equivalente
+demo-c   <strong class="report-review">FALLÓ</strong>       Revisar el despliegue
+
+TANDA 2
+demo-d   <strong>PENDIENTE</strong>  Tanda sin iniciar
+
+Siguiente paso: investigar el fallo
+                y validar la aplicación.</code></pre>
+    </section>
 
     <section class="section" aria-labelledby="work-title">
       <div class="section-header compact-header">
