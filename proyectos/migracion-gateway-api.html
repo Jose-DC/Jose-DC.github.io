@@ -64,6 +64,18 @@
       <article><p class="eyebrow">Validación</p><h2>Resultado</h2><p>Todas las rutas quedaron aceptadas y sus URL públicas respondieron HTTP 200 con TLS válido. Después se retiró NGINX.</p></article>
     </section>
 
+    <section class="section" aria-labelledby="arch-title">
+      <div class="section-header compact-header">
+        <p class="kicker">Arquitectura</p>
+        <h2 id="arch-title">Dos entradas hacia el mismo servicio</h2>
+        <p>La aplicación no cambió. Solo cambió el camino por el que llega el tráfico, y el DNS decidía cuál usar.</p>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 900 330" role="img" aria-labelledby="dg1t dg1d"><title id="dg1t">Migración con dos entradas en paralelo</title><desc id="dg1d">El DNS decide si el tráfico llega a Ingress NGINX o a Gateway API. Ambas entradas envían al mismo servicio.</desc><defs><marker id="dg1a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a5c6ea"/></marker></defs><rect class="d-zone" x="330" y="14" width="556" height="302" rx="9"/><text class="d-label" x="342" y="34">AKS</text><rect class="d-box" x="14" y="130" width="120" height="70" rx="7"/><text class="d-title" x="74" y="154" text-anchor="middle">Usuarios</text><text class="d-text" x="74" y="174" text-anchor="middle">HTTPS</text><rect class="d-box-warn" x="176" y="130" width="124" height="70" rx="7"/><text class="d-title" x="238" y="154" text-anchor="middle">DNS</text><text class="d-text" x="238" y="174" text-anchor="middle">decide la entrada</text><rect class="d-box" x="352" y="52" width="216" height="82" rx="7"/><text class="d-title" x="460" y="76" text-anchor="middle">Ingress NGINX</text><text class="d-text" x="460" y="96" text-anchor="middle">IP pública anterior</text><text class="d-text" x="460" y="113" text-anchor="middle">se retira al final</text><rect class="d-box-accent" x="352" y="206" width="216" height="82" rx="7"/><text class="d-title" x="460" y="230" text-anchor="middle">Gateway con Istio</text><text class="d-text" x="460" y="250" text-anchor="middle">IP pública nueva</text><text class="d-text" x="460" y="267" text-anchor="middle">termina TLS</text><rect class="d-box-accent" x="604" y="206" width="116" height="82" rx="7"/><text class="d-title" x="662" y="230" text-anchor="middle">HTTPRoute</text><text class="d-text" x="662" y="250" text-anchor="middle">dominio</text><text class="d-text" x="662" y="267" text-anchor="middle">y destino</text><rect class="d-box-prompt" x="756" y="122" width="116" height="82" rx="7"/><text class="d-title" x="814" y="146" text-anchor="middle">Servicio</text><text class="d-text" x="814" y="166" text-anchor="middle">mismos pods</text><path d="M134 165H172" fill="none" stroke="#a5c6ea" stroke-width="1.6" marker-end="url(#dg1a)"/><path d="M300 152C326 146 322 93 348 93" fill="none" stroke="#a5c6ea" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#dg1a)"/><path d="M300 178C326 184 322 247 348 247" fill="none" stroke="#a5c6ea" stroke-width="1.6" marker-end="url(#dg1a)"/><path d="M568 247H600" fill="none" stroke="#a5c6ea" stroke-width="1.6" marker-end="url(#dg1a)"/><path d="M568 93H814V118" fill="none" stroke="#a5c6ea" stroke-width="1.6" stroke-dasharray="6 5" marker-end="url(#dg1a)"/><path d="M720 247H814V208" fill="none" stroke="#a5c6ea" stroke-width="1.6" marker-end="url(#dg1a)"/><text class="d-text" x="690" y="84" text-anchor="middle">antes y retorno</text><text class="d-label-prompt" x="690" y="308" text-anchor="middle">después del cambio de DNS</text></svg>
+        <figcaption>Esquema simplificado. La línea punteada es el camino anterior, disponible como retorno hasta retirar NGINX.</figcaption>
+      </figure>
+    </section>
+
     <section class="section" aria-labelledby="flow-title">
       <div class="section-header compact-header">
         <p class="kicker">Migración</p>
@@ -78,6 +90,18 @@
           <li><strong>Retirar lo anterior</strong><span>Eliminar el Ingress cuando el servicio está comprobado.</span></li>
         </ol>
         <figcaption>Mientras existían ambos caminos, volver atrás consistía en devolver el DNS a NGINX.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="roll-title">
+      <div class="section-header compact-header">
+        <p class="kicker">Rollback</p>
+        <h2 id="roll-title">Hasta cuándo se podía volver atrás</h2>
+        <p>Cada paso conservaba una salida. El retiro de NGINX quedó para el final porque eliminaba el retorno rápido.</p>
+      </div>
+      <figure class="diagram">
+        <svg viewBox="0 0 900 150" role="img" aria-labelledby="dg2t dg2d"><title id="dg2t">Estados de la migración</title><desc id="dg2d">Cuatro estados: instalar en paralelo, probar sin DNS, cambiar DNS por lotes y retirar NGINX. El retorno rápido existe hasta el tercero.</desc><defs><marker id="dg2a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a5c6ea"/></marker></defs><rect class="d-box" x="14" y="14" width="200" height="64" rx="7"/><text class="d-title" x="114" y="38" text-anchor="middle">1. En paralelo</text><text class="d-text" x="114" y="58" text-anchor="middle">NGINX recibe todo</text><path d="M214 46H234" fill="none" stroke="#a5c6ea" stroke-width="1.6" marker-end="url(#dg2a)"/><rect class="d-box-accent" x="238" y="14" width="200" height="64" rx="7"/><text class="d-title" x="338" y="38" text-anchor="middle">2. Prueba directa</text><text class="d-text" x="338" y="58" text-anchor="middle">curl --resolve</text><path d="M438 46H458" fill="none" stroke="#a5c6ea" stroke-width="1.6" marker-end="url(#dg2a)"/><rect class="d-box-accent" x="462" y="14" width="200" height="64" rx="7"/><text class="d-title" x="562" y="38" text-anchor="middle">3. Por lotes</text><text class="d-text" x="562" y="58" text-anchor="middle">DNS a la entrada nueva</text><path d="M662 46H682" fill="none" stroke="#a5c6ea" stroke-width="1.6" marker-end="url(#dg2a)"/><rect class="d-box-prompt" x="686" y="14" width="200" height="64" rx="7"/><text class="d-title" x="786" y="38" text-anchor="middle">4. Retiro</text><text class="d-text" x="786" y="58" text-anchor="middle">solo Gateway API</text><path d="M14 98V108H662V98" fill="none" stroke="#8ae234" stroke-width="1.6"/><text class="d-label-prompt" x="338" y="132" text-anchor="middle">Volver atrás: apuntar el DNS a NGINX</text><text class="d-text" x="786" y="132" text-anchor="middle">Volver exige reinstalar</text></svg>
+        <figcaption>Estados de la migración y punto en que cambia el retorno.</figcaption>
       </figure>
     </section>
 
