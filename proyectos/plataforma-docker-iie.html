@@ -64,7 +64,7 @@
         <div class="architecture-node"><span>02</span><strong>Generación</strong><p>Archivos, variables y red</p></div>
         <div class="architecture-node"><span>03</span><strong>Pruebas</strong><p>Varios stacks levantados</p></div>
         <div class="architecture-node"><span>04</span><strong>Operación</strong><p>Portainer y proxy</p></div>
-        <div class="architecture-node"><span>05</span><strong>Monitoreo</strong><p>Prometheus y Grafana</p></div>
+        <div class="architecture-node"><span>05</span><strong>Monitoreo</strong><p>Prometheus y Grafana, en el entorno de titulación</p></div>
         <div class="architecture-node"><span>06</span><strong>Revisión</strong><p>Trivy para imágenes</p></div>
       </div>
       <div class="architecture-tools" aria-label="Tecnologías aplicadas">
@@ -153,6 +153,8 @@
       <ul class="learning-list">
         <li><strong>Un único host:</strong> Docker Compose centraliza servicios, pero esta arquitectura no incorpora alta disponibilidad entre servidores.</li>
         <li><strong>Dos contextos de evidencia:</strong> las métricas de eficiencia y carga corresponden al trabajo de título. La validación local del repositorio público documenta generación, Compose y ejecución de módulos; no repite esas mediciones.</li>
+        <li><strong>Monitoreo en la copia pública:</strong> conserva las configuraciones de Prometheus y Alertmanager. Faltan el Compose y el dashboard exportado, así que no se puede levantar completo desde el repositorio.</li>
+        <li><strong>Pruebas de carga y recuperación:</strong> son resultados del trabajo de título. El repositorio no incluye sus scripts ni registros.</li>
         <li><strong>Publicación de servicios:</strong> el acceso con dominio y TLS requiere configurar DNS y certificados. Los paneles administrativos se mantienen en localhost o mediante túnel SSH.</li>
         <li><strong>Reproducción:</strong> el repositorio incluye requisitos, pasos y <a href="https://github.com/Jose-DC/plataforma-docker-lab/blob/main/docs/validacion-tecnica.md" target="_blank" rel="noreferrer">validación técnica</a>. Debe revisarse la configuración antes de utilizarlo fuera del laboratorio.</li>
       </ul>
