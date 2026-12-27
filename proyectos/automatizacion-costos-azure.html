@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="../assets/styles.css?v=20261106-simple" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261227-portafolio" />
 </head>
 <body>
   <header class="site-header">
@@ -160,9 +160,9 @@ STOP:  lunes a viernes, &lt;HORA_FIN&gt;, America/Santiago</code></pre>
           <div class="chapter-intro"><span class="step-number">04</span><p class="eyebrow">Validación automática</p><h3>Comprobar que el horario funciona, incluso ante fallas transitorias</h3><p>La prueba controlada se realizó antes de habilitar la recurrencia. El runbook revisa el estado de cada recurso antes de actuar e incluye reintentos para fallas transitorias. Al encender, valida además que los nodos y los despliegues queden disponibles dentro del propio clúster, no solo el estado reportado por el servicio administrado.</p></div>
           <div class="chapter-content">
           <div class="validation-strip" aria-label="Validaciones del proyecto">
-            <div><strong><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5-13-7.5z" fill="currentColor"></path></svg></span>Start</strong><span>PostgreSQL Ready y AKS Running</span></div>
-            <div><strong><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"></rect></svg></span>Stop</strong><span>AKS Stopped y PostgreSQL detenido</span></div>
-            <div><strong><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3"></path><path d="M18 4.2v3.5h-3.5"></path><path d="M20 12a8 8 0 0 1-14 5.3"></path><path d="M6 19.8v-3.5h3.5"></path></svg></span>Auto</strong><span>Schedules con reintentos ante falta de capacidad</span></div>
+            <div><strong><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><title>Icono de la sección</title><desc>Ilustración decorativa.</desc><path d="M7 4.5v15l13-7.5-13-7.5z" fill="currentColor"></path></svg></span>Start</strong><span>PostgreSQL Ready y AKS Running</span></div>
+            <div><strong><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><title>Icono de la sección</title><desc>Ilustración decorativa.</desc><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"></rect></svg></span>Stop</strong><span>AKS Stopped y PostgreSQL detenido</span></div>
+            <div><strong><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><title>Icono de la sección</title><desc>Ilustración decorativa.</desc><path d="M4 12a8 8 0 0 1 14-5.3"></path><path d="M18 4.2v3.5h-3.5"></path><path d="M20 12a8 8 0 0 1-14 5.3"></path><path d="M6 19.8v-3.5h3.5"></path></svg></span>Auto</strong><span>Schedules con reintentos ante falta de capacidad</span></div>
           </div>
           <pre class="command-block" data-label="PowerShell · Reintentos (fragmento del repositorio)"><code># Reintento con espera creciente si Azure no tiene capacidad disponible.
 $retryDelay = [int][Math]::Min(

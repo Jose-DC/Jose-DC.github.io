@@ -18,7 +18,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="assets/styles.css?v=20261107-home2" />
+  <link rel="stylesheet" href="assets/styles.css?v=20261227-portafolio" />
 </head>
 <body>
   <header class="site-header">
@@ -34,73 +34,29 @@
   </header>
 
   <main id="inicio">
-    <section class="hero terminal" aria-labelledby="hero-name">
-      <div class="terminal-bar" aria-hidden="true"><span class="terminal-title">jose@ubuntu: ~</span><span class="win-controls"><span>&#8211;</span><span>&#9633;</span><span class="win-close">&#215;</span></span></div>
-      <div class="terminal-body">
-        <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~</i>$</span>whoami</p>
-        <h1 id="hero-name">José Díaz</h1>
-        <p class="role">Ingeniero Civil Telemático. Trabajo en soporte avanzado y operación de infraestructura cloud en Azure y AKS/Kubernetes.</p>
-        <p class="lead">Migro y despliego servicios productivos, diagnostico incidentes, automatizo tareas y ayudo a reducir costos en Azure.</p>
-        <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~</i>$</span>ls <span class="term-path">./</span></p>
-        <div class="hero-actions" aria-label="Enlaces principales">
-          <a class="button primary" href="proyectos.html">proyectos/</a>
-          <a class="button secondary" href="experiencia.html">experiencia/</a>
-          <!-- Integración de CV pendiente: confirmar publicación del teléfono personal antes de copiar el PDF activo a assets/cv/ y añadir su enlace relativo. -->
+    <section class="hero terminal operations-hero" aria-labelledby="hero-name">
+      <div class="terminal-bar" aria-hidden="true"><span class="terminal-title">jose@ubuntu: ~</span></div>
+      <div class="operations-hero-grid">
+        <div class="operations-intro">
+          <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~</i>$</span>whoami</p>
+          <div class="operations-person"><img class="avatar" src="assets/img/jose-diaz-avatar.png" alt="Foto de José Díaz" width="132" height="132" /><h1 id="hero-name">José<br />Díaz</h1></div>
+          <p class="role">Opero infraestructura cloud en Azure y Kubernetes.</p>
+          <p class="lead">Ingeniero Civil Telemático en soporte avanzado. Migro servicios, automatizo despliegues y diagnostico incidentes.</p>
+          <div class="hero-actions"><a class="button primary" href="proyectos.html">Ver proyectos</a><a class="button secondary" href="#contacto">Contacto</a></div>
+          <!-- Integración de CV pendiente de confirmar publicación del teléfono personal. -->
         </div>
-        <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~</i>$</span>neofetch <span class="term-path">--perfil</span></p>
-        <div class="fetch">
-          <img class="avatar" src="assets/img/jose-diaz-avatar.png" alt="Foto de José Díaz" width="132" height="132" />
-          <div>
-            <p class="fetch-user" aria-hidden="true">jose<span>@</span>ubuntu</p>
-            <p class="fetch-rule" aria-hidden="true">-----------------</p>
-            <dl class="fetch-info" aria-label="Resumen de perfil">
-              <div><dt>cargo</dt><dd>Ingeniero de Soporte e Infraestructura Cloud, Transformapp</dd></div>
-              <div><dt>stack</dt><dd>Azure, AKS/Kubernetes, Azure DevOps, Docker, Helm, Linux</dd></div>
-              <div><dt>foco</dt><dd>Cloud Operations, observabilidad y automatización</dd></div>
-              <div><dt>rumbo</dt><dd>Cloud Operations y soporte de infraestructura en Azure/AKS, creciendo en observabilidad y automatización</dd></div>
-            </dl>
-            <div class="fetch-palette" aria-hidden="true"><span style="background:#2e3436"></span><span style="background:#cc0000"></span><span style="background:#4e9a06"></span><span style="background:#c4a000"></span><span style="background:#3465a4"></span><span style="background:#75507b"></span><span style="background:#06989a"></span><span style="background:#d3d7cf"></span></div>
-          </div>
-        </div>
-        <div class="interactive-terminal" id="terminal-demo" hidden>
-          <p class="terminal-invitation">Explora el portafolio desde la terminal <span>· simulación interactiva</span></p>
-          <div class="terminal-shortcuts" aria-label="Comandos disponibles">
-            <button type="button" data-command="ayuda">ayuda</button><button type="button" data-command="proyectos">proyectos</button><button type="button" data-command="experiencia">experiencia</button><button type="button" data-command="contacto">contacto</button>
-          </div>
-          <div class="terminal-output" id="terminal-output" aria-live="polite" aria-atomic="true"></div>
-          <form id="terminal-form" autocomplete="off">
-            <label class="ps1" for="terminal-input"><b>visitante@portafolio</b>:<i>~</i>$ <span class="sr-only">Escribe un comando</span></label>
-            <input id="terminal-input" type="text" maxlength="60" placeholder="Escribe ayuda" spellcheck="false" />
-            <button type="submit">Ejecutar</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <section class="section focus-section">
-      <div class="section-header compact-header">
-        <p class="kicker">Enfoque actual</p>
-        <h2>Cómo trabajo en operación</h2>
-      </div>
-      <div class="focus-grid">
-        <article>
-          <span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="5" rx="1.2"></rect><rect x="3" y="10.5" width="18" height="5" rx="1.2"></rect><rect x="3" y="17" width="18" height="4" rx="1.2"></rect><circle cx="6.3" cy="6.5" r="0.6" fill="currentColor" stroke="none"></circle></svg></span>
-          <h3>Cloud e infraestructura</h3>
-          <p>Operación en Azure y AKS/Kubernetes, despliegues y diagnóstico mediante logs, métricas y eventos.</p>
-          <details class="focus-detail"><summary>Ver ejemplo de trabajo</summary><p>Migré el acceso web de producción en AKS desde Ingress NGINX a Gateway API con Istio, por etapas y validando cada servicio.</p><a href="proyectos/migracion-gateway-api.html">Ver la migración →</a></details>
-        </article>
-        <article>
-          <span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3"></path><path d="M18 4.2v3.5h-3.5"></path><path d="M20 12a8 8 0 0 1-14 5.3"></path><path d="M6 19.8v-3.5h3.5"></path></svg></span>
-          <h3>Automatización y mejora</h3>
-          <p>Pipelines de despliegue en Azure DevOps, automatización con PowerShell y reducción de costos de infraestructura en Azure.</p>
-          <details class="focus-detail"><summary>Ver ejemplo de trabajo</summary><p>Desarrollé automatizaciones para iniciar y detener recursos de un ambiente de testing, considerando dependencias y estados.</p><a href="proyectos/automatizacion-costos-azure.html">Explorar el caso Azure →</a></details>
-        </article>
-        <article>
-          <span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 13a8 8 0 0 1 16 0"></path><rect x="3" y="13" width="4.2" height="6" rx="1.4"></rect><rect x="16.8" y="13" width="4.2" height="6" rx="1.4"></rect></svg></span>
-          <h3>Observabilidad y soporte</h3>
-          <p>Revisión de dashboards y alertas para distinguir capacidad, disponibilidad y falta de datos, y escalar con evidencia.</p>
-          <details class="focus-detail"><summary>Ver ejemplo de trabajo</summary><p>Con métricas de red encontré la causa de fallas intermitentes en AKS: el nodo agotaba sus puertos de salida.</p><a href="proyectos/conexiones-salida-aks.html">Ver el diagnóstico →</a></details>
-        </article>
+        <figure class="operations-map"><svg class="visual-svg map-desktop operation-reference" viewBox="0 0 640 432" role="group" aria-labelledby="map-desktop-title map-desktop-desc"><title id="map-desktop-title">Mapa de operación cloud</title><desc id="map-desktop-desc">Usuarios entran por Gateway API a AKS. Azure DevOps despliega sobre AKS. En testing, Azure Automation opera AKS y PostgreSQL. AKS se conecta a PostgreSQL, Internet y monitoreo.</desc><defs><marker id="op-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a9c8ee"/></marker><marker id="op-error" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#e95420"/></marker></defs>
+<a href="proyectos/despliegues-aks.html" aria-label="Despliegues en AKS"><rect class="b" x="222" y="8" width="208" height="84" rx="8"/><text class="t" x="326" y="32" text-anchor="middle">Azure DevOps</text><path d="M262 52H390" stroke="#a9c8ee" stroke-width="2"/><g fill="#4f86c6"><circle cx="262" cy="52" r="6"/><circle cx="326" cy="52" r="6"/></g><circle cx="390" cy="52" r="6" fill="#8ae234"/><text class="c" x="326" y="80" text-anchor="middle">Despliegues por lotes</text></a><path class="w" d="M326 92V126" marker-end="url(#op-arrow)"/>
+<a href="proyectos/memoria-odoo-gc-freeze.html" aria-label="Memoria de Odoo"><rect class="z" x="222" y="130" width="208" height="186" rx="10"/><text class="s" x="236" y="151">AKS</text><g class="pod"><rect x="240" y="162" width="52" height="42" rx="6"/><rect x="300" y="162" width="52" height="42" rx="6"/><rect x="360" y="162" width="52" height="42" rx="6"/><rect x="240" y="212" width="52" height="42" rx="6"/><rect x="300" y="212" width="52" height="42" rx="6"/><rect x="360" y="212" width="52" height="42" rx="6"/></g><g fill="#8ae234"><rect x="248" y="190" width="24" height="6" rx="2"/><rect x="308" y="190" width="24" height="6" rx="2"/><rect x="368" y="190" width="24" height="6" rx="2"/><rect x="248" y="240" width="24" height="6" rx="2"/><rect x="308" y="240" width="24" height="6" rx="2"/><rect x="368" y="240" width="24" height="6" rx="2"/></g><text class="t" x="326" y="280" text-anchor="middle">Odoo</text><text class="c" x="326" y="302" text-anchor="middle">Memoria de Odoo</text></a>
+<text class="t" x="34" y="200" text-anchor="middle">Usuarios</text><circle cx="34" cy="222" r="7" fill="#a9c8ee"/><path d="M20 246a14 14 0 0 1 28 0z" fill="#a9c8ee"/><path class="w" d="M51 226H72" marker-end="url(#op-arrow)"/>
+<a href="proyectos/migracion-gateway-api.html" aria-label="Migración a Gateway API"><rect class="b" x="76" y="186" width="126" height="82" rx="8"/><text class="t" x="139" y="210" text-anchor="middle">Gateway API</text><text class="s" x="139" y="230" text-anchor="middle">con Istio</text><text class="c" x="139" y="254" text-anchor="middle">Migración</text></a><path class="w" d="M202 226H218" marker-end="url(#op-arrow)"/>
+<a href="proyectos/automatizacion-costos-azure.html" aria-label="Automatización horaria en testing"><rect class="b" x="494" y="8" width="138" height="84" rx="8"/><text class="t" x="563" y="29" text-anchor="middle">Azure</text><text class="t" x="563" y="48" text-anchor="middle">Automation</text><text class="c" x="563" y="73" text-anchor="middle">En testing</text></a><path class="w" d="M563 92V146" marker-end="url(#op-arrow)"/><path class="w" d="M494 50H462V150H434" marker-end="url(#op-arrow)"/>
+<rect class="b" x="494" y="150" width="138" height="54" rx="8"/><text class="t" x="563" y="183" text-anchor="middle">PostgreSQL</text><path class="w" d="M430 178H490" marker-end="url(#op-arrow)"/>
+<a href="proyectos/conexiones-salida-aks.html" aria-label="Agotamiento de puertos de salida"><rect x="483" y="236" width="155" height="78" rx="8" fill="#421633" stroke="#e95420"/><text class="t" x="563" y="260" text-anchor="middle">Internet</text><text class="c" x="563" y="281" text-anchor="middle">Puertos de</text><text class="c" x="563" y="300" text-anchor="middle">salida agotados</text></a><path d="M430 274H480" fill="none" stroke="#e95420" stroke-width="2.2" marker-end="url(#op-error)"/>
+<rect class="b" x="222" y="352" width="208" height="72" rx="8"/><text class="t" x="236" y="376">Prometheus y Grafana</text><path d="M236 408l22-6 20 4 22-14 20 8 22-3 20-9 22 7 32-4" fill="none" stroke="#4f86c6" stroke-width="2"/><path class="w" d="M326 316V348" marker-end="url(#op-arrow)"/></svg><svg class="visual-svg map-mobile operation-reference" viewBox="0 0 330 457" role="group" aria-labelledby="map-mobile-title map-mobile-desc"><title id="map-mobile-title">Mapa de operación cloud</title><desc id="map-mobile-desc">Gateway API, Azure DevOps y Azure Automation se conectan a AKS. AKS se conecta a Internet y al monitoreo.</desc><defs><marker id="op-mobile-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#a9c8ee"/></marker><marker id="op-mobile-warning" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0 7 3.5 0 7Z" fill="#e95420"/></marker></defs>
+<a href="proyectos/migracion-gateway-api.html" aria-label="Migración a Gateway API"><rect class="b" x="1" y="1" width="156" height="64" rx="8"/><text class="t" x="79" y="26" text-anchor="middle">Gateway API</text><text class="c" x="79" y="50" text-anchor="middle">Migración</text></a><a href="proyectos/despliegues-aks.html" aria-label="Despliegues en AKS"><rect class="b" x="173" y="1" width="156" height="64" rx="8"/><text class="t" x="251" y="26" text-anchor="middle">Azure DevOps</text><text class="c" x="251" y="50" text-anchor="middle">Despliegues</text></a><path class="w" d="M79 65V96" marker-end="url(#op-mobile-arrow)"/><path class="w" d="M251 65V96" marker-end="url(#op-mobile-arrow)"/>
+<a href="proyectos/memoria-odoo-gc-freeze.html" aria-label="Memoria de Odoo"><rect class="z" x="1" y="100" width="328" height="128" rx="10"/><text class="s" x="14" y="122">AKS</text><g class="pod"><rect x="48" y="126" width="52" height="42" rx="6"/><rect x="108" y="126" width="52" height="42" rx="6"/><rect x="168" y="126" width="52" height="42" rx="6"/><rect x="228" y="126" width="52" height="42" rx="6"/></g><g fill="#8ae234"><rect x="56" y="154" width="24" height="6" rx="2"/><rect x="116" y="154" width="24" height="6" rx="2"/><rect x="176" y="154" width="24" height="6" rx="2"/><rect x="236" y="154" width="24" height="6" rx="2"/></g><text class="t" x="165" y="192" text-anchor="middle">Odoo</text><text class="c" x="165" y="214" text-anchor="middle">Memoria de Odoo</text></a>
+<path class="w" d="M79 228V259" marker-end="url(#op-mobile-arrow)"/><path class="w" d="M251 228V259" style="stroke:#e95420" marker-end="url(#op-mobile-warning)"/><rect class="b" x="17" y="263" width="140" height="104" rx="8"/><text class="t" x="87" y="288" text-anchor="middle">Prometheus</text><text class="t" x="87" y="307" text-anchor="middle">y Grafana</text><path d="M29 346l16-6 15 4 16-14 15 8 16-3 15-9 18 5" fill="none" stroke="#4f86c6" stroke-width="2"/><a href="proyectos/conexiones-salida-aks.html" aria-label="Agotamiento de puertos de salida"><rect x="173" y="263" width="156" height="104" rx="8" fill="#421633" stroke="#e95420"/><text class="t" x="251" y="296" text-anchor="middle">Internet</text><text class="c" x="251" y="322" text-anchor="middle">Puertos de</text><text class="c" x="251" y="341" text-anchor="middle">salida agotados</text></a><a href="proyectos/automatizacion-costos-azure.html" aria-label="Automatización horaria en testing"><g class="diagram-node "><rect x="16" y="396" width="298" height="59" rx="8"/><text class="" x="165.0" y="430.5" text-anchor="middle">Azure Automation · Testing</text></g></a><path class="w" d="M16 427H7V244H49V230" marker-end="url(#op-mobile-arrow)"/></svg><figcaption>Mapa ilustrativo de casos de operación</figcaption></figure>
       </div>
     </section>
 
@@ -110,26 +66,47 @@
         <h2>Evidencia técnica</h2>
       </div>
       <div class="project-teaser-grid">
-        <article class="project-teaser-card project-teaser-featured">
-          <div class="project-teaser-head"><span class="status status-functional">Experiencia laboral</span></div>
-          <h3>Despliegues en AKS con Azure DevOps</h3>
-          <p>Automatización de cambios en Kubernetes con validaciones, revisión y trazabilidad. Incluye un caso de recuperación de imágenes.</p>
-          <a class="text-link" href="proyectos/despliegues-aks.html">Explorar el caso <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="project-teaser-card">
-          <div class="project-teaser-head"><span class="status status-functional">Experiencia laboral</span></div>
-          <h3>De Ingress NGINX a Gateway API</h3>
-          <p>Migración por etapas del acceso web de producción en AKS, con pruebas antes de mover tráfico y retorno disponible.</p>
-          <a class="text-link" href="proyectos/migracion-gateway-api.html">Ver la migración <span aria-hidden="true">→</span></a>
-        </article>
-        <article class="project-teaser-card">
-          <div class="project-teaser-head"><span class="status status-functional">Incidente resuelto</span></div>
-          <h3>Conexiones fallidas en AKS</h3>
-          <p>Diagnóstico de un agotamiento de puertos de salida: de la sospecha inicial a la causa, la corrección y la comprobación con métricas.</p>
-          <a class="text-link" href="proyectos/conexiones-salida-aks.html">Leer el diagnóstico <span aria-hidden="true">→</span></a>
-        </article>
+        <article class="project-teaser-card"><figure class="project-art"><svg class="visual-svg snat-card-wide" viewBox="0 0 640 210" role="img" aria-labelledby="snat-card-wide-title snat-card-wide-desc"><title id="snat-card-wide-title">Conexiones fallidas en AKS</title><desc id="snat-card-wide-desc">Conexiones rechazadas en un laboratorio con datos sintéticos.</desc><rect x="0" y="0" width="13" height="13" rx="2" fill="#e95420"/><text class="s" x="20" y="12">1.024 puertos por nodo</text><rect x="235" y="0" width="13" height="13" rx="2" fill="#4f86c6"/><text class="s" x="255" y="12">8.000 puertos por nodo</text>
+<path d="M0 176H640" stroke="#8d5a7c"/>
+<g fill="#e95420"><path d="M40 176V131a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v45z"/><path d="M205 176V80a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v96z"/><path d="M370 176V54a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v122z"/><path d="M535 176V45a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v131z"/></g>
+<g fill="#4f86c6"><rect x="82" y="174" width="40" height="2"/><rect x="247" y="174" width="40" height="2"/><rect x="412" y="174" width="40" height="2"/><path d="M577 176V163a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v13z"/></g>
+<g text-anchor="middle" class="t"><text x="60" y="120">32 %</text><text x="225" y="69">66 %</text><text x="390" y="43">83 %</text><text x="555" y="34">89 %</text><text x="102" y="167">0 %</text><text x="267" y="167">0 %</text><text x="432" y="167">0 %</text><text x="597" y="152">11 %</text></g>
+<g text-anchor="middle"><text class="s" x="81" y="190">1.500</text><text class="s" x="246" y="190">3.000</text><text class="s" x="411" y="190">6.000</text><text class="s" x="576" y="190">9.000</text></g><text class="s" x="320" y="207" text-anchor="middle">conexiones simultáneas</text></svg><svg class="visual-svg snat-card-slim" viewBox="0 0 320 212" role="img" aria-labelledby="art-home-2-title art-home-2-desc"><title id="art-home-2-title">Conexiones fallidas en AKS</title><desc id="art-home-2-desc">Conexiones rechazadas en un laboratorio con datos sintéticos.</desc><rect x="0" y="2" width="12" height="12" rx="2" fill="#e95420"/><text class="s" x="18" y="13">1.024 puertos</text><rect x="130" y="2" width="12" height="12" rx="2" fill="#4f86c6"/><text class="s" x="148" y="13">8.000 puertos</text><path d="M0 170H320" stroke="#8d5a7c"/><rect x="6" y="133.2" width="32" height="36.8" rx="3" fill="#e95420"/><rect x="40" y="168" width="32" height="2" rx="1" fill="#4f86c6"/><text class="t" x="22" y="126.2" text-anchor="middle">32 %</text><text class="t" x="57" y="161" text-anchor="middle">0 %</text><text class="s" x="39" y="190" text-anchor="middle">1.500</text><rect x="86" y="94.10000000000001" width="32" height="75.89999999999999" rx="3" fill="#e95420"/><rect x="120" y="168" width="32" height="2" rx="1" fill="#4f86c6"/><text class="t" x="102" y="87.10000000000001" text-anchor="middle">66 %</text><text class="t" x="137" y="161" text-anchor="middle">0 %</text><text class="s" x="119" y="190" text-anchor="middle">3.000</text><rect x="166" y="74.55000000000001" width="32" height="95.44999999999999" rx="3" fill="#e95420"/><rect x="200" y="168" width="32" height="2" rx="1" fill="#4f86c6"/><text class="t" x="182" y="67.55000000000001" text-anchor="middle">83 %</text><text class="t" x="217" y="161" text-anchor="middle">0 %</text><text class="s" x="199" y="190" text-anchor="middle">6.000</text><rect x="246" y="67.65" width="32" height="102.35" rx="3" fill="#e95420"/><rect x="280" y="157.35" width="32" height="12.649999999999999" rx="1" fill="#4f86c6"/><text class="t" x="262" y="60.650000000000006" text-anchor="middle">89 %</text><text class="t" x="297" y="150.35" text-anchor="middle">11 %</text><text class="s" x="279" y="190" text-anchor="middle">9.000</text><text class="s" x="160" y="209" text-anchor="middle">conexiones simultáneas</text></svg><figcaption>Conexiones rechazadas en el laboratorio, con datos sintéticos</figcaption></figure><span class="status status-functional">Experiencia laboral</span><h3>Conexiones fallidas en AKS</h3><p>La corrección se comprobó con métricas. El laboratorio público usa datos sintéticos.</p><a class="text-link" href="proyectos/conexiones-salida-aks.html">Ver caso</a></article>
+        <article class="project-teaser-card"><figure class="project-art"><svg class="visual-svg" viewBox="0 0 300 190" role="img" aria-labelledby="art-home-0-title art-home-0-desc"><title id="art-home-0-title">De Ingress NGINX a Gateway API</title><desc id="art-home-0-desc">Dos rutas en paralelo hacia la misma aplicación.</desc><rect class="b" x="2" y="68" width="66" height="50" rx="7"/><text class="t" x="35" y="98" text-anchor="middle">DNS</text><rect class="z" x="112" y="8" width="104" height="50" rx="7"/><text class="s" x="164" y="38" text-anchor="middle">NGINX</text><rect x="112" y="130" width="104" height="50" rx="7" fill="#421633" stroke="#8ae234"/><text class="t" x="164" y="160" text-anchor="middle">Gateway</text><rect class="b" x="244" y="68" width="54" height="50" rx="7"/><text class="t" x="271" y="98" text-anchor="middle">App</text><path class="w" stroke-dasharray="4 4" d="M68 84C92 80 88 36 108 33"/><path class="w" d="M68 104C92 110 88 152 108 155"/><path class="w" stroke-dasharray="4 4" d="M216 33C250 33 268 44 270 66"/><path class="w" d="M216 155C250 155 268 142 270 122"/></svg></figure><span class="status status-functional">Experiencia laboral</span><h3>De Ingress NGINX a Gateway API</h3><p>Ambas entradas operaron en paralelo. No se midió el tiempo de interrupción.</p><a class="text-link" href="proyectos/migracion-gateway-api.html">Ver caso</a></article>
+        <article class="project-teaser-card"><figure class="project-art"><svg class="visual-svg" viewBox="0 0 300 190" role="img" aria-labelledby="art-home-3-title art-home-3-desc"><title id="art-home-3-title">Menos memoria por instancia de Odoo</title><desc id="art-home-3-desc">Comparación conceptual de memoria compartida y copiada.</desc><text class="s" x="4" y="20">Antes</text><g fill="#4f86c6"><rect x="4" y="32" width="36" height="36" rx="4"/></g><g fill="#e95420"><rect x="46" y="32" width="36" height="36" rx="4"/><rect x="88" y="32" width="36" height="36" rx="4"/><rect x="130" y="32" width="36" height="36" rx="4"/><rect x="172" y="32" width="36" height="36" rx="4"/><rect x="214" y="32" width="36" height="36" rx="4"/><rect x="256" y="32" width="36" height="36" rx="4"/></g><text class="s" x="4" y="100">Después</text><g fill="#4f86c6"><rect x="4" y="112" width="36" height="36" rx="4"/><rect x="46" y="112" width="36" height="36" rx="4"/><rect x="88" y="112" width="36" height="36" rx="4"/><rect x="130" y="112" width="36" height="36" rx="4"/><rect x="172" y="112" width="36" height="36" rx="4"/></g><g fill="#e95420"><rect x="214" y="112" width="36" height="36" rx="4"/><rect x="256" y="112" width="36" height="36" rx="4"/></g><rect x="4" y="170" width="12" height="12" rx="2" fill="#4f86c6"/><text class="s" x="22" y="181">compartida</text><rect x="112" y="170" width="12" height="12" rx="2" fill="#e95420"/><text class="s" x="130" y="181">copiada (ilustrativo)</text></svg></figure><span class="status status-functional">Experiencia laboral</span><h3>Menos memoria por instancia de Odoo</h3><p>Entre 9 % y 12 % menos en una comparación con dos días anteriores a la misma hora.</p><a class="text-link" href="proyectos/memoria-odoo-gc-freeze.html">Ver caso</a></article>
+        <article class="project-teaser-card"><figure class="project-art"><svg class="visual-svg" viewBox="0 0 300 190" role="img" aria-labelledby="art-home-1-title art-home-1-desc"><title id="art-home-1-title">Despliegues en AKS con Azure DevOps</title><desc id="art-home-1-desc">Estados ilustrativos de un lote.</desc><g text-anchor="start"><rect class="b" x="2" y="4" width="296" height="38" rx="6"/><circle cx="22" cy="23" r="7" fill="#8ae234"/><text class="t" x="40" y="28">demo-a</text><text class="s" x="180" y="28">aplicada</text><rect class="b" x="2" y="50" width="296" height="38" rx="6"/><circle cx="22" cy="69" r="6" fill="none" stroke="#a9c8ee" stroke-width="2"/><text class="t" x="40" y="74">demo-b</text><text class="s" x="180" y="74">sin cambios</text><rect class="b" x="2" y="96" width="296" height="38" rx="6" style="stroke:#e95420"/><path d="M16 109l12 12M28 109l-12 12" stroke="#e95420" stroke-width="3"/><text class="t" x="40" y="120">demo-c</text><text class="s" x="180" y="120">revisar</text><rect class="z" x="2" y="142" width="296" height="38" rx="6"/><text class="s" x="40" y="166">demo-d</text><text class="s" x="180" y="166">lote detenido</text></g></svg><figcaption>Ejemplo ilustrativo</figcaption></figure><span class="status status-functional">Experiencia laboral</span><h3>Despliegues en AKS con Azure DevOps</h3><p>Cambios por tandas y resultado por instancia. La comprobación funcional se realiza por separado.</p><a class="text-link" href="proyectos/despliegues-aks.html">Ver caso</a></article>
+        <article class="project-teaser-card"><figure class="project-art"><svg class="visual-svg" viewBox="0 0 300 190" role="img" aria-labelledby="art-home-4-title art-home-4-desc"><title id="art-home-4-title">Plataforma Docker Lab</title><desc id="art-home-4-desc">Docker Compose organiza el proxy, Portainer y el monitoreo.</desc><path class="visual-wire " d="M150 62V84M49 84H251M49 84V110M150 84V110M251 84V110"/><g class=""><rect x="55" y="11" width="190" height="51" rx="8"/><text x="150" y="41.5" text-anchor="middle">Docker Compose</text></g><g class=""><rect x="0" y="110" width="98" height="56" rx="8"/><text x="49" y="143" text-anchor="middle">Proxy</text></g><g class=""><rect x="101" y="110" width="98" height="56" rx="8"/><text x="150" y="143" text-anchor="middle">Portainer</text></g><g class=""><rect x="202" y="110" width="98" height="56" rx="8"/><text x="251" y="143" text-anchor="middle">Monitoreo</text></g></svg></figure><span class="status status-functional">Laboratorio</span><h3>Plataforma Docker Lab</h3><p>De 35 minutos a cerca de uno por entorno en pruebas controladas del trabajo de título.</p><a class="text-link" href="proyectos/plataforma-docker-iie.html">Ver caso</a></article>
+        <article class="project-teaser-card"><figure class="project-art"><svg class="visual-svg" viewBox="0 0 320 136" role="img" aria-labelledby="art-home-5-title art-home-5-desc"><title id="art-home-5-title">Automatización horaria de recursos en Azure</title><desc id="art-home-5-desc">Orden de encendido y apagado en testing.</desc><text class="s" x="0" y="14">Encender</text><path class="w" d="M10 42H310"/><rect class="b" x="0" y="24" width="104" height="36" rx="18"/><text class="t" x="52" y="47" text-anchor="middle">PostgreSQL</text><rect class="b" x="108" y="24" width="104" height="36" rx="18"/><text class="t" x="160" y="47" text-anchor="middle">AKS</text><rect class="b" x="216" y="24" width="104" height="36" rx="18" style="stroke:#8ae234"/><text class="t" x="268" y="47" text-anchor="middle">Validar</text><text class="s" x="0" y="84">Apagar</text><path class="w" d="M10 112H310"/><rect class="b" x="0" y="94" width="104" height="36" rx="18"/><text class="t" x="52" y="117" text-anchor="middle">AKS</text><rect class="b" x="108" y="94" width="104" height="36" rx="18"/><text class="t" x="160" y="117" text-anchor="middle">PostgreSQL</text><rect class="b" x="216" y="94" width="104" height="36" rx="18" style="stroke:#8ae234"/><text class="t" x="268" y="117" text-anchor="middle">Validar</text></svg></figure><span class="status status-functional">Testing</span><h3>Automatización horaria de recursos en Azure</h3><p>Start/Stop validado en testing. El ahorro mensual del runbook no está cuantificado.</p><a class="text-link" href="proyectos/automatizacion-costos-azure.html">Ver caso</a></article>
+
       </div>
       <div class="section-actions"><a class="text-link" href="proyectos.html">Ver todos los proyectos <span aria-hidden="true">→</span></a></div>
+    </section>
+
+    <section class="section focus-section">
+      <div class="section-header compact-header">
+        <p class="kicker">Enfoque actual</p>
+        <h2>Cómo trabajo en operación</h2>
+      </div>
+      <div class="focus-grid">
+        <article>
+          <span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><title>Icono de la sección</title><desc>Ilustración decorativa.</desc><rect x="3" y="4" width="18" height="5" rx="1.2"></rect><rect x="3" y="10.5" width="18" height="5" rx="1.2"></rect><rect x="3" y="17" width="18" height="4" rx="1.2"></rect><circle cx="6.3" cy="6.5" r="0.6" fill="currentColor" stroke="none"></circle></svg></span>
+          <h3>Cloud e infraestructura</h3>
+          <p>Operación en Azure y AKS/Kubernetes, despliegues y diagnóstico mediante logs, métricas y eventos.</p>
+          <details class="focus-detail"><summary>Ver ejemplo de trabajo</summary><p>Migré el acceso web de producción en AKS desde Ingress NGINX a Gateway API con Istio, por etapas y validando cada servicio.</p><a href="proyectos/migracion-gateway-api.html">Ver la migración →</a></details>
+        </article>
+        <article>
+          <span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><title>Icono de la sección</title><desc>Ilustración decorativa.</desc><path d="M4 12a8 8 0 0 1 14-5.3"></path><path d="M18 4.2v3.5h-3.5"></path><path d="M20 12a8 8 0 0 1-14 5.3"></path><path d="M6 19.8v-3.5h3.5"></path></svg></span>
+          <h3>Automatización y mejora</h3>
+          <p>Pipelines de despliegue en Azure DevOps, automatización con PowerShell y reducción de costos de infraestructura en Azure.</p>
+          <details class="focus-detail"><summary>Ver ejemplo de trabajo</summary><p>Desarrollé automatizaciones para iniciar y detener recursos de un ambiente de testing, considerando dependencias y estados.</p><a href="proyectos/automatizacion-costos-azure.html">Explorar el caso Azure →</a></details>
+        </article>
+        <article>
+          <span class="focus-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><title>Icono de la sección</title><desc>Ilustración decorativa.</desc><path d="M4 13a8 8 0 0 1 16 0"></path><rect x="3" y="13" width="4.2" height="6" rx="1.4"></rect><rect x="16.8" y="13" width="4.2" height="6" rx="1.4"></rect></svg></span>
+          <h3>Observabilidad y soporte</h3>
+          <p>Revisión de dashboards y alertas para distinguir capacidad, disponibilidad y falta de datos, y escalar con evidencia.</p>
+          <details class="focus-detail"><summary>Ver ejemplo de trabajo</summary><p>Con métricas de red encontré la causa de fallas intermitentes en AKS: el nodo agotaba sus puertos de salida.</p><a href="proyectos/conexiones-salida-aks.html">Ver el diagnóstico →</a></details>
+        </article>
+      </div>
     </section>
 
     <section class="section experience-preview">
@@ -205,6 +182,20 @@
         <h2 id="contacto-titulo">Conversemos</h2>
         <div class="contact-links"><a href="https://www.linkedin.com/in/jose-patricio-diaz/" target="_blank" rel="noreferrer">LinkedIn</a><a href="https://github.com/Jose-DC" target="_blank" rel="noreferrer">GitHub</a><a href="mailto:jose_diaz2000@hotmail.com">Correo</a></div>
       </div>
+    </section>
+    <section class="section terminal-contact" aria-label="Terminal interactiva">
+        <div class="interactive-terminal" id="terminal-demo" hidden>
+          <p class="terminal-invitation">Explora el portafolio desde la terminal <span>· simulación interactiva</span></p>
+          <div class="terminal-shortcuts" aria-label="Comandos disponibles">
+            <button type="button" data-command="ayuda">ayuda</button><button type="button" data-command="proyectos">proyectos</button><button type="button" data-command="experiencia">experiencia</button><button type="button" data-command="contacto">contacto</button>
+          </div>
+          <div class="terminal-output" id="terminal-output" aria-live="polite" aria-atomic="true"></div>
+          <form id="terminal-form" autocomplete="off">
+            <label class="ps1" for="terminal-input"><b>visitante@portafolio</b>:<i>~</i>$ <span class="sr-only">Escribe un comando</span></label>
+            <input id="terminal-input" type="text" maxlength="60" placeholder="Escribe ayuda" spellcheck="false" />
+            <button type="submit">Ejecutar</button>
+          </form>
+        </div>
     </section>
   </main>
   <footer class="site-footer"><p>&copy; 2026 José Díaz</p></footer>

@@ -17,7 +17,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" />
-  <link rel="stylesheet" href="../assets/styles.css?v=20261106-simple" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261227-portafolio" />
 </head>
 <body>
   <header class="site-header">
@@ -92,17 +92,18 @@
       <div class="section-copy workflow-heading">
         <p class="kicker">Implementación y evidencia</p>
         <h2 id="workflow-title">Cómo funciona</h2>
-        <p>Las capturas muestran el recorrido del laboratorio: generación, inspección de contenedores, monitoreo y análisis de imágenes. Cada imagen se puede abrir para ampliar.</p>
+        <p>Las capturas de plantillas, Portainer, Grafana y Trivy se pueden abrir para ampliar.</p>
       </div>
 
       <div class="case-chapters">
         <article class="case-chapter">
           <div class="chapter-intro"><span class="step-number">01</span><p class="eyebrow">Crear el entorno</p><h3>Pasar de una plantilla a un stack operativo</h3><p>Primero se consulta la combinación requerida. Luego ejecuté <code>make crear</code> con nombre, stack y versiones: el generador copia la plantilla, crea el <code>.env</code>, reemplaza variables, crea una red externa, registra esa red en el proxy y levanta los contenedores con Docker Compose.</p></div>
-          <div class="chapter-evidence-grid chapter-evidence-grid-start">
-            <figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/make-stacks.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/make-stacks.png" alt="Terminal con el listado de plantillas de stacks Docker disponibles" loading="lazy" /></a><figcaption>Plantillas disponibles desde el módulo de automatización. Abrir para ampliar.</figcaption></figure>
-            <figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/stack-generation.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/stack-generation.png" alt="Salida del generador mostrando creación de entorno Docker, red, contenedores y conexión del proxy" loading="lazy" /></a><figcaption>Salida del generador: plantilla, variables, red, contenedores saludables y conexión del proxy. Abrir para ampliar.</figcaption></figure>
+          <div class="chapter-evidence-grid chapter-evidence-grid-start docker-templates">
+            <figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/make-stacks-saneada.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/make-stacks-saneada.png" alt="Terminal con el listado de plantillas de stacks Docker disponibles" loading="lazy" /></a><figcaption>Plantillas disponibles desde el módulo de automatización. Abrir para ampliar.</figcaption></figure>
+
           </div>
         </article>
+        <div class="docker-gallery" aria-label="Capturas de operación"><figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/portainer-dashboard-saneada.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/portainer-dashboard-saneada.png" alt="Portainer: Resumen de stacks, contenedores, imágenes y redes." loading="lazy" /></a><figcaption><strong>Portainer</strong> · Resumen de stacks, contenedores, imágenes y redes. Abrir para ampliar.</figcaption></figure><figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/grafana-host-saneada.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/grafana-host-saneada.png" alt="Grafana: Panel con métricas del host de laboratorio." loading="lazy" /></a><figcaption><strong>Grafana</strong> · Panel con métricas del host de laboratorio. Abrir para ampliar.</figcaption></figure><figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/trivy-scan-saneada.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/trivy-scan-saneada.png" alt="Trivy: Ejecución del análisis de imágenes." loading="lazy" /></a><figcaption><strong>Trivy</strong> · Ejecución del análisis de imágenes. Abrir para ampliar.</figcaption></figure></div>
         <details class="project-details">
           <summary>Explorar las pruebas y evidencias del laboratorio</summary>
         <article class="case-chapter">
@@ -115,18 +116,14 @@
         </article>
         <article class="case-chapter case-chapter-single">
           <div class="chapter-intro"><span class="step-number">03</span><p class="eyebrow">Comprobar el despliegue</p><h3>Inspeccionar con Portainer</h3><p>Portainer permite revisar stacks, contenedores, imágenes, volúmenes y redes después del despliegue. Lo utilicé para comprobar el estado de los entornos generados y apoyar su operación.</p></div>
-          <figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/portainer-dashboard.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/portainer-dashboard.png" alt="Panel de Portainer con resumen de stacks, contenedores, imágenes, volúmenes y redes" loading="lazy" /></a><figcaption>Vista operativa posterior al despliegue, no el mecanismo que crea el stack. Abrir para ampliar.</figcaption></figure>
         </article>
         <article class="case-chapter">
           <div class="chapter-intro"><span class="step-number">04</span><p class="eyebrow">Monitorear el sistema</p><h3>Comprobar métricas y recursos</h3><p>Verifiqué los targets de Prometheus en estado <strong>UP</strong> y utilicé Grafana para revisar CPU, RAM, disco, red y carga del host. Así pude observar el comportamiento del entorno durante las pruebas.</p></div>
           <div class="chapter-evidence-grid">
-            <figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/prometheus-targets.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/prometheus-targets.png" alt="Pantalla de Prometheus con targets de monitoreo en estado UP" loading="lazy" /></a><figcaption>Targets disponibles antes de interpretar dashboards. Abrir para ampliar.</figcaption></figure>
-            <figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/grafana-host.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/grafana-host.png" alt="Panel de Grafana con métricas de recursos del host de laboratorio" loading="lazy" /></a><figcaption>Comportamiento del host durante la práctica. Abrir para ampliar.</figcaption></figure>
           </div>
         </article>
         <article class="case-chapter case-chapter-single">
           <div class="chapter-intro"><span class="step-number">05</span><p class="eyebrow">Revisión de imágenes</p><h3>Analizar con Trivy</h3><p>Incorporé análisis de vulnerabilidades y rotación de reportes locales. Los resultados permiten revisar las imágenes utilizadas; el escaneo requiere interpretar los hallazgos y decidir cómo corregirlos.</p></div>
-          <figure class="evidence-figure"><a class="evidence-link" href="../assets/img/proyectos/plataforma-docker-lab/trivy-scan.png" target="_blank" rel="noreferrer"><img src="../assets/img/proyectos/plataforma-docker-lab/trivy-scan.png" alt="Terminal con ejecución de Trivy y guardado de reportes de análisis" loading="lazy" /></a><figcaption>Análisis de imágenes y rotación de reportes locales. Abrir para ampliar.</figcaption></figure>
         </article>
         <article class="case-chapter">
           <div class="chapter-intro"><span class="step-number">06</span><p class="eyebrow">Medir el impacto real</p><h3>Contrastar la automatización contra los métodos manuales</h3><p>El objetivo formal del trabajo de título exigía una reducción mínima del 25% en los tiempos de despliegue frente a los métodos manuales del Instituto (VPS configurado a mano y paneles WHM/cPanel). Medí el ciclo completo de aprovisionamiento —descarga, construcción y puesta en marcha del proxy— sobre las 15 plantillas del catálogo, en frío y con caché de imágenes.</p></div>
