@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Migración por etapas del acceso web de producción en AKS, de Ingress NGINX a Gateway API con Istio." />
+  <meta property="og:title" content="José Díaz | De Ingress NGINX a Gateway API en AKS" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jose-dc.github.io/proyectos/migracion-gateway-api.html" />
+  <meta property="og:image" content="https://jose-dc.github.io/assets/img/og/portafolio.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Ventana de terminal Ubuntu con el nombre José Díaz, Cloud Operations y Soporte Cloud." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>José Díaz | De Ingress NGINX a Gateway API en AKS</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261106-simple" />
+  <style>
+    .deployment-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; padding: 0; margin: 0; }
+    .deployment-flow li { position: relative; padding: 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-soft); }
+    .deployment-flow strong { display: block; margin-bottom: 5px; color: var(--prompt); }
+    .deployment-flow span { display: block; font-size: 0.9rem; text-align: start; }
+    .deployment-flow li + li::before { content: ""; position: absolute; left: -14px; top: calc(50% - 3px); width: 6px; height: 6px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); }
+    .case-evidence { margin-top: 20px; }
+    @media (max-width: 760px) {
+      .deployment-flow { grid-template-columns: 1fr; gap: 14px; }
+      .deployment-flow li + li::before { top: -12px; left: 24px; transform: rotate(135deg); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="nav-links">
+        <a href="../index.html">Inicio</a>
+        <a href="../experiencia.html">Experiencia</a>
+        <a href="../proyectos.html" aria-current="page">Proyectos</a>
+        <a href="../formacion.html">Formación</a>
+        <a href="../index.html#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="doc-hero terminal">
+      <div class="terminal-bar" aria-hidden="true"><span class="terminal-title">jose@ubuntu: ~/proyectos/migracion-gateway-api</span><span class="win-controls"><span>&#8211;</span><span>&#9633;</span><span class="win-close">&#215;</span></span></div>
+      <div class="terminal-body">
+        <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~/proyectos/migracion-gateway-api</i>$</span>cat README.md</p>
+        <p class="kicker">Caso de experiencia laboral</p>
+        <h1>De Ingress NGINX a Gateway API en AKS</h1>
+        <p class="lead">Migré el acceso web de decenas de instancias productivas a Gateway API con Istio. Ambos caminos funcionaron en paralelo hasta comprobar cada servicio, para poder volver atrás.</p>
+        <div class="project-actions doc-actions">
+          <a class="button secondary" href="../proyectos.html">Volver a proyectos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-overview" aria-label="Resumen del caso">
+      <article><p class="eyebrow">Situación</p><h2>Problema</h2><p>El proyecto ingress-nginx dejó de recibir mantenimiento en marzo de 2026. Seguir con él dejaba el punto de entrada de producción sin correcciones de seguridad.</p></article>
+      <article><p class="eyebrow">Decisión</p><h2>Solución</h2><p>Gateway API con una instalación propia de Istio. La opción administrada reservaba más recursos por réplica y revertía los ajustes. A cambio, las actualizaciones quedan a cargo del equipo.</p></article>
+      <article><p class="eyebrow">Validación</p><h2>Resultado</h2><p>Todas las rutas quedaron aceptadas y sus URL públicas respondieron HTTP 200 con TLS válido. Después se retiró NGINX.</p></article>
+    </section>
+
+    <section class="section" aria-labelledby="flow-title">
+      <div class="section-header compact-header">
+        <p class="kicker">Migración</p>
+        <h2 id="flow-title">Cómo se movió cada servicio</h2>
+        <p>Primero hubo un piloto en pruebas. En producción se instaló la entrada nueva junto a la anterior, se probó con una instancia y se siguió por lotes.</p>
+      </div>
+      <figure class="diagram">
+        <ol class="deployment-flow" role="list">
+          <li><strong>Preparar la ruta</strong><span>Crear el HTTPRoute sin tocar el Ingress vigente.</span></li>
+          <li><strong>Probar antes</strong><span>Consultar la entrada nueva con el dominio real, sin cambiar el DNS.</span></li>
+          <li><strong>Cambiar el DNS</strong><span>Dirigir el tráfico y comprobar HTTP, TLS y la aplicación.</span></li>
+          <li><strong>Retirar lo anterior</strong><span>Eliminar el Ingress cuando el servicio está comprobado.</span></li>
+        </ol>
+        <figcaption>Mientras existían ambos caminos, volver atrás consistía en devolver el DNS a NGINX.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="code-title">
+      <div class="section-header compact-header">
+        <p class="kicker">Implementación</p>
+        <h2 id="code-title">Probar la ruta antes de mover tráfico</h2>
+        <p>La opción <code>--resolve</code> dirige una consulta a la entrada nueva sin modificar el DNS. Así se validan certificado, ruta y respuesta antes del cambio.</p>
+      </div>
+      <pre class="command-block" data-label="YAML y consola · Datos de ejemplo"><code>apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: demo-a
+spec:
+  parentRefs:
+    - name: gateway-publico
+      namespace: gateway-demo
+  hostnames: ["demo-a.example.com"]
+  rules:
+    - backendRefs:
+        - name: demo-a
+          port: 80
+
+# Probar contra la entrada nueva, sin cambiar el DNS
+curl --resolve demo-a.example.com:443:&lt;IP_NUEVA&gt; \
+  -I https://demo-a.example.com</code></pre>
+    </section>
+
+    <section class="learning-section" aria-labelledby="issues-title">
+      <div class="section-copy"><p class="kicker">Troubleshooting</p><h2 id="issues-title">Lo que falló en el camino</h2></div>
+      <ul class="learning-list">
+        <li><strong>Sin respuesta desde internet:</strong> el balanceador no tenía definidas sus comprobaciones de estado. Al declararlas, la entrada respondió.</li>
+        <li><strong>Conflicto al actualizar Istio:</strong> un reconciliador de AKS administraba los mismos campos. Se repitió la actualización en el cliente, sin <em>server-side apply</em>.</li>
+        <li><strong>Un cambio de más:</strong> la simulación mostró que el script también modificaba algo ajeno a las rutas. Se corrigió antes de aplicarlo.</li>
+      </ul>
+    </section>
+
+    <section class="learning-section" aria-labelledby="check-title">
+      <div class="section-copy"><p class="kicker">Alcance y límites</p><h2 id="check-title">Qué se comprobó</h2></div>
+      <ul class="learning-list">
+        <li><strong>Rutas:</strong> aceptadas por el Gateway y con respuesta HTTP 200 en sus URL públicas.</li>
+        <li><strong>TLS y WebSocket:</strong> certificados válidos en todas las URL; WebSocket comprobado en una muestra.</li>
+        <li><strong>Rollback:</strong> disponible mientras existió NGINX. Después del retiro, volver exige reinstalarlo.</li>
+        <li><strong>Límite:</strong> no se midió el tiempo de interrupción ni se hizo una transacción de negocio en cada servicio.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-label="Tecnologías aplicadas">
+      <div class="section-header compact-header"><p class="kicker">Herramientas</p><h2>Tecnologías aplicadas</h2></div>
+      <div class="core-tech-list"><span>AKS</span><span>Gateway API</span><span>Istio</span><span>Helm</span><span>kubectl</span><span>DNS y TLS</span><span>PowerShell</span></div>
+      <p class="case-evidence">Caso laboral anonimizado, hecho junto al equipo. La configuración y los registros de la empresa se mantienen privados.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>&copy; 2026 José Díaz</p></footer>
+</body>
+</html>

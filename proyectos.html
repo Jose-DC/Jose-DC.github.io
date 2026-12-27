@@ -40,11 +40,39 @@
         <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~/proyectos</i>$</span>ls -l</p>
         <p class="kicker">Proyectos</p>
         <h1>Proyectos técnicos</h1>
-        <p class="lead">Cuatro casos que muestran cómo automatizo tareas, opero servicios, diagnostico fallas y valido resultados. Las fichas incluyen el problema, las decisiones técnicas, la evidencia y los límites de cada implementación.</p>
+        <p class="lead">Seis casos que muestran cómo migro y opero servicios, automatizo tareas, diagnostico fallas y valido resultados. Las fichas incluyen el problema, las decisiones técnicas, la evidencia y los límites de cada implementación.</p>
       </div>
     </section>
 
     <section class="project-list">
+      <article class="project-row project-feature">
+        <div class="project-content">
+          <span class="status status-functional">Experiencia laboral</span>
+          <h2><span class="entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"></circle><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="12" r="2.2"></circle><path d="M6 8.2v7.6"></path><path d="M8 7l8 4"></path></svg></span>De Ingress NGINX a Gateway API en AKS</h2>
+          <p class="project-summary">
+            Migración por etapas del acceso web de producción, con ambas entradas en paralelo, pruebas previas al cambio de DNS y retiro final de NGINX.
+          </p>
+          <div class="meta" aria-label="Tecnologías principales">
+            <span>AKS</span>
+            <span>Gateway API</span>
+            <span>Istio</span>
+            <span>Helm</span>
+            <span>DNS y TLS</span>
+          </div>
+          <div class="project-actions">
+            <a class="button primary" href="proyectos/migracion-gateway-api.html">Ver detalles del caso</a>
+          </div>
+        </div>
+        <aside class="project-at-a-glance" aria-label="Resumen del proyecto">
+          <p class="eyebrow"><span class="eyebrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></span>Qué resuelve</p>
+          <p>Reemplaza un componente sin mantenimiento en el punto de entrada de producción.</p>
+          <dl>
+            <div><dt>Resultado</dt><dd>Rutas aceptadas y URL públicas con HTTP 200 y TLS válido.</dd></div>
+            <div><dt>Alcance</dt><dd>No se midió el tiempo de interrupción.</dd></div>
+          </dl>
+        </aside>
+      </article>
+
       <article class="project-row project-feature">
         <div class="project-content">
           <span class="status status-functional">Experiencia laboral</span>
@@ -99,6 +127,34 @@
             <div><dt>Enfoque</dt><dd>Observabilidad y respuesta a incidentes</dd></div>
             <div><dt>Resultado medido</dt><dd>Conexiones fallidas en cero tras el cambio, sin reinicios en los 15 minutos siguientes.</dd></div>
             <div><dt>Alcance</dt><dd>Corrige la capacidad; el crecimiento del uso se sigue con alertas.</dd></div>
+          </dl>
+        </aside>
+      </article>
+
+      <article class="project-row project-feature">
+        <div class="project-content">
+          <span class="status status-functional">Experiencia laboral</span>
+          <h2><span class="entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="2.2"></circle><circle cx="6" cy="18" r="2.2"></circle><circle cx="18" cy="12" r="2.2"></circle><path d="M6 8.2v7.6"></path><path d="M8 7l8 4"></path></svg></span>Menos memoria por instancia de Odoo</h2>
+          <p class="project-summary">
+            Diagnóstico y reducción de memoria duplicada en procesos Python, desde el laboratorio hasta producción mediante un módulo activado con Helm.
+          </p>
+          <div class="meta" aria-label="Tecnologías principales">
+            <span>Python</span>
+            <span>Odoo</span>
+            <span>AKS</span>
+            <span>Helm</span>
+            <span>Prometheus</span>
+          </div>
+          <div class="project-actions">
+            <a class="button primary" href="proyectos/memoria-odoo-gc-freeze.html">Ver detalles del caso</a>
+          </div>
+        </div>
+        <aside class="project-at-a-glance" aria-label="Resumen del proyecto">
+          <p class="eyebrow"><span class="eyebrow-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="3"></circle></svg></span>Qué resuelve</p>
+          <p>Libera capacidad en los nodos sin cambiar funciones de la aplicación.</p>
+          <dl>
+            <div><dt>Resultado</dt><dd>Entre 9 % y 12 % menos memoria por instancia, en promedio.</dd></div>
+            <div><dt>Alcance</dt><dd>Comparación antes y después, sin grupo de control.</dd></div>
           </dl>
         </aside>
       </article>

@@ -164,17 +164,14 @@ STOP:  lunes a viernes, &lt;HORA_FIN&gt;, America/Santiago</code></pre>
             <div><strong><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2" fill="currentColor"></rect></svg></span>Stop</strong><span>AKS Stopped y PostgreSQL detenido</span></div>
             <div><strong><span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3"></path><path d="M18 4.2v3.5h-3.5"></path><path d="M20 12a8 8 0 0 1-14 5.3"></path><path d="M6 19.8v-3.5h3.5"></path></svg></span>Auto</strong><span>Schedules con reintentos ante falta de capacidad</span></div>
           </div>
-          <pre class="command-block" data-label="PowerShell · Idempotencia y reintentos (fragmento)"><code># Revisa el estado real antes de actuar: no repite una operación en curso
-$state = (Get-AzPostgreSqlFlexibleServer -ResourceGroupName $ResourceGroup -Name $ServerName).State
-if ($state -eq "Ready") { return }
-if ($state -in @("Starting", "Updating")) {
-    Start-Sleep -Seconds $PollSeconds
-    continue
-}
+          <pre class="command-block" data-label="PowerShell · Reintentos (fragmento del repositorio)"><code># Reintento con espera creciente si Azure no tiene capacidad disponible.
+$retryDelay = [int][Math]::Min(
+    $CapacityRetryMaxSeconds,
+    $CapacityRetryBaseSeconds * [Math]::Pow(2, $capacityAttempt - 1)
+)
 
-# Reintento con espera creciente si Azure no tiene capacidad disponible
-$delaySeconds = [Math]::Min($MaxDelaySeconds, $BaseDelaySeconds * [Math]::Pow(2, $attempt))
-Start-Sleep -Seconds $delaySeconds</code></pre>
+Write-Warning "Azure no pudo asignar capacidad para PostgreSQL. Reintento en $retryDelay segundos."
+Start-Sleep -Seconds $retryDelay</code></pre>
           </div>
         </article>
       </div>

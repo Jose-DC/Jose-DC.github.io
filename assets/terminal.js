@@ -11,7 +11,7 @@
     whoami: { text: 'José Díaz · Ingeniero Civil Telemático, soporte avanzado y operaciones cloud.' },
     pwd: { text: '~/portafolio (ubicación simulada)' },
     formacion: { text: 'Formación universitaria, cursos e insignias.', label: 'Ver formación →', href: 'formacion.html' },
-    proyectos: { text: 'Casos de despliegue en AKS, automatización Azure y Plataforma Docker Lab.', label: 'Explorar proyectos →', href: 'proyectos.html' },
+    proyectos: { text: 'Casos de AKS, Gateway API, memoria en Odoo, automatización Azure y Docker.', label: 'Explorar proyectos →', href: 'proyectos.html' },
     experiencia: { text: 'Soporte avanzado, infraestructura cloud, despliegues y automatización.', label: 'Ver experiencia →', href: 'experiencia.html' },
     habilidades: { text: 'Azure, AKS, Kubernetes, Helm, Linux, monitoreo y automatización.', label: 'Ver perfil completo →', href: 'experiencia.html' },
     contacto: { text: 'Conversemos sobre oportunidades de Cloud Operations e infraestructura.', label: 'Ir a contacto →', href: '#contacto' }

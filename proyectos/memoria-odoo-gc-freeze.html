@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Reducción de memoria en procesos Odoo con gc.freeze de Python, medida con Prometheus en AKS." />
+  <meta property="og:title" content="José Díaz | Menos memoria por instancia de Odoo" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jose-dc.github.io/proyectos/memoria-odoo-gc-freeze.html" />
+  <meta property="og:image" content="https://jose-dc.github.io/assets/img/og/portafolio.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Ventana de terminal Ubuntu con el nombre José Díaz, Cloud Operations y Soporte Cloud." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>José Díaz | Menos memoria por instancia de Odoo</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261106-simple" />
+  <style>
+    .deployment-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; padding: 0; margin: 0; }
+    .deployment-flow li { position: relative; padding: 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-soft); }
+    .deployment-flow strong { display: block; margin-bottom: 5px; color: var(--prompt); }
+    .deployment-flow span { display: block; font-size: 0.9rem; text-align: start; }
+    .deployment-flow li + li::before { content: ""; position: absolute; left: -14px; top: calc(50% - 3px); width: 6px; height: 6px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); }
+    .case-evidence { margin-top: 20px; }
+    @media (max-width: 760px) {
+      .deployment-flow { grid-template-columns: 1fr; gap: 14px; }
+      .deployment-flow li + li::before { top: -12px; left: 24px; transform: rotate(135deg); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="nav-links">
+        <a href="../index.html">Inicio</a>
+        <a href="../experiencia.html">Experiencia</a>
+        <a href="../proyectos.html" aria-current="page">Proyectos</a>
+        <a href="../formacion.html">Formación</a>
+        <a href="../index.html#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="doc-hero terminal">
+      <div class="terminal-bar" aria-hidden="true"><span class="terminal-title">jose@ubuntu: ~/proyectos/memoria-odoo-gc-freeze</span><span class="win-controls"><span>&#8211;</span><span>&#9633;</span><span class="win-close">&#215;</span></span></div>
+      <div class="terminal-body">
+        <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~/proyectos/memoria-odoo-gc-freeze</i>$</span>cat README.md</p>
+        <p class="kicker">Caso de experiencia laboral</p>
+        <h1>Menos memoria por instancia de Odoo</h1>
+        <p class="lead">Cada proceso de Odoo terminaba duplicando memoria que debía compartir. Un módulo pequeño en Python lo evita en gran parte y se activa desde el chart de Helm.</p>
+        <div class="project-actions doc-actions">
+          <a class="button secondary" href="../proyectos.html">Volver a proyectos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-overview" aria-label="Resumen del caso">
+      <article><p class="eyebrow">Situación</p><h2>Problema</h2><p>Odoo crea sus workers a partir de un proceso principal y comparte memoria con ellos. El recolector de basura de Python escribía en esos objetos y obligaba a copiarlos.</p></article>
+      <article><p class="eyebrow">Decisión</p><h2>Solución</h2><p>Ejecutar <code>gc.freeze()</code> antes de crear cada worker. El recolector deja de recorrer esos objetos y más memoria sigue compartida.</p></article>
+      <article><p class="eyebrow">Validación</p><h2>Resultado</h2><p>En producción, el consumo promedio por instancia bajó entre 9 % y 12 % frente a dos días anteriores a la misma hora.</p></article>
+    </section>
+
+    <section class="section" aria-labelledby="flow-title">
+      <div class="section-header compact-header">
+        <p class="kicker">Proceso</p>
+        <h2 id="flow-title">Del diagnóstico a producción</h2>
+        <p>El cambio pasó por laboratorio y por instancias piloto comparadas con otras sin modificar, antes de incorporarse al chart.</p>
+      </div>
+      <figure class="diagram">
+        <ol class="deployment-flow" role="list">
+          <li><strong>Medir</strong><span>Separar memoria compartida y privada de cada proceso.</span></li>
+          <li><strong>Aislar</strong><span>Probar en laboratorio y comparar el piloto con instancias equivalentes.</span></li>
+          <li><strong>Empaquetar</strong><span>Llevarlo a un módulo, desactivado por defecto en Helm.</span></li>
+          <li><strong>Desplegar</strong><span>Validar en pruebas, activar en producción y volver a medir.</span></li>
+        </ol>
+        <figcaption>Recorrido del cambio, sin datos del ambiente real.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="code-title">
+      <div class="section-header compact-header">
+        <p class="kicker">Implementación</p>
+        <h2 id="code-title">Congelar justo antes de crear el proceso</h2>
+        <p>El punto importante es el momento. Si se congela después del <em>fork</em>, la memoria ya pudo copiarse. Si el ajuste falla, Odoo sigue funcionando sin él.</p>
+      </div>
+      <pre class="command-block" data-label="Python · Ejemplo simplificado"><code>import gc
+
+spawn_original = server.PreforkServer.worker_spawn
+
+def worker_spawn(self, *args, **kwargs):
+    try:
+        gc.collect()
+        gc.freeze()      # antes del fork
+    except Exception:
+        _logger.exception("Se continúa sin freeze")
+    return spawn_original(self, *args, **kwargs)
+
+server.PreforkServer.worker_spawn = worker_spawn</code></pre>
+    </section>
+
+    <section class="learning-section" aria-labelledby="issues-title">
+      <div class="section-copy"><p class="kicker">Troubleshooting</p><h2 id="issues-title">Lo que falló en el camino</h2></div>
+      <ul class="learning-list">
+        <li><strong>El despliegue borró la prueba:</strong> el parche inicial era manual y una actualización lo eliminó. Por eso se llevó al chart.</li>
+        <li><strong>La primera cifra era optimista:</strong> los procesos recién iniciados consumen menos. Se volvió a medir con horas de uso y se corrigió el resultado.</li>
+        <li><strong>Un proceso sin mejora:</strong> el worker de tareas programadas no mostró ahorro en las pruebas.</li>
+      </ul>
+    </section>
+
+    <section class="learning-section" aria-labelledby="check-title">
+      <div class="section-copy"><p class="kicker">Alcance y límites</p><h2 id="check-title">Qué se comprobó</h2></div>
+      <ul class="learning-list">
+        <li><strong>Método:</strong> promedio de memoria por instancia en Prometheus, a la misma hora, contra dos días previos.</li>
+        <li><strong>Piloto:</strong> las instancias piloto se compararon con otras equivalentes sin el cambio.</li>
+        <li><strong>Límite:</strong> la medición de producción es antes y después, sin grupo de control. No es un ahorro en la factura.</li>
+        <li><strong>Efecto real:</strong> libera capacidad en los nodos. Reducir costos requiere, además, ajustar su cantidad o tamaño.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-label="Tecnologías aplicadas">
+      <div class="section-header compact-header"><p class="kicker">Herramientas</p><h2>Tecnologías aplicadas</h2></div>
+      <div class="core-tech-list"><span>Python</span><span>Odoo</span><span>AKS</span><span>Helm</span><span>Prometheus</span><span>Grafana</span></div>
+      <p class="case-evidence">Caso laboral anonimizado, hecho junto al equipo. La configuración y los registros de la empresa se mantienen privados.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>&copy; 2026 José Díaz</p></footer>
+</body>
+</html>

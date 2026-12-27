@@ -85,7 +85,7 @@
       <div class="section-header compact-header">
         <p class="kicker">Corrección</p>
         <h2 id="fix-title">Ampliar los puertos por nodo</h2>
-        <p>AKS usaba la asignación automática. Antes de cambiarla calculé cuántos puertos admite la IP pública con el máximo de nodos: 5 nodos × 8.000 = 40.000, bajo el límite de 64.000. Así el cambio no necesitó otra IP.</p>
+        <p>AKS usaba la asignación automática. Antes de cambiarla calculé cuántos puertos admite la IP pública con el máximo de nodos: 5 nodos × 8.000 = 40.000, bajo el límite de 64.000. Quedaron 24.000 de margen, útiles para los nodos temporales de una actualización, y el cambio no necesitó otra IP.</p>
       </div>
       <pre class="command-block" data-label="Azure CLI · Datos de ejemplo"><code># Revisar la configuración de salida
 az aks show --resource-group "&lt;RESOURCE_GROUP&gt;" --name "&lt;CLUSTER&gt;" \
