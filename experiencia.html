@@ -47,14 +47,17 @@
     <section class="timeline experience-page">
       <article class="timeline-item">
         <div class="timeline-heading"><div><span class="status status-current">Actual</span><h2><span class="entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1.5"></rect><path d="M8 20h8M12 16v4"></path><path d="M7 12l3-3 2 2 4-4"></path></svg></span>Transformapp · Ingeniero de Soporte e Infraestructura Cloud</h2></div><span class="tag">Abr 2026 — Presente</span></div>
-        <p>Trabajo en soporte avanzado y operación de infraestructura cloud en Microsoft Azure y AKS/Kubernetes, con foco en continuidad de servicios, despliegues a producción mediante pipelines, automatización y reducción de costos.</p>
+        <p>Trabajo en soporte avanzado y operación de infraestructura cloud en Microsoft Azure y AKS/Kubernetes, con foco en continuidad de servicios, migraciones, despliegues mediante pipelines, automatización y reducción de costos.</p>
         <ul class="timeline-list">
-          <li><strong>Pipelines de despliegue:</strong> implementé pipelines en Azure DevOps que reemplazaron scripts manuales. Los despliegues de producción se inician manualmente; en desarrollo, un workflow de GitHub Actions inicia un pipeline al recibir cambios.</li>
-          <li><strong>Operación y diagnóstico:</strong> investigo incidentes con logs, métricas y eventos, modifico scripts de implementación y participo en la validación de servicios después de los cambios junto a desarrollo.</li>
-          <li><strong>AKS y costos:</strong> creé un nuevo node pool con migración de cargas y he reducido los costos de infraestructura en Azure con enfoque FinOps.</li>
+          <li><strong>Pipelines de despliegue:</strong> implementé pipelines en Azure DevOps que reemplazaron scripts manuales. Integré GitHub Actions para los flujos de desarrollo y QA; los cambios en producción se revisan y aprueban antes de aplicarse.</li>
+          <li><strong>Migraciones:</strong> cambié el acceso web de producción en AKS desde Ingress NGINX a Gateway API con Istio, por etapas y validando cada servicio. También migré una aplicación y su base PostgreSQL entre clústeres.</li>
+          <li><strong>Diagnóstico:</strong> investigo incidentes con logs, métricas y eventos. Resolví un <a href="proyectos/conexiones-salida-aks.html">agotamiento de puertos de salida en AKS</a> que hacía fallar conexiones.</li>
+          <li><strong>AKS y costos:</strong> creé un node pool y migré sus cargas. Contribuí a bajar más de 60 % el costo mensual de Azure entre mayo y noviembre de 2026; el resultado incluye medidas del equipo y retiro de cargas.</li>
           <li><strong>Automatización:</strong> encendido y apagado programado de AKS y PostgreSQL en testing con PowerShell y Azure Automation.</li>
           <li><strong>Observabilidad:</strong> dashboards en Grafana como código con métricas de Prometheus y Azure Monitor, alertas de Azure con Bicep y consultas de logs centralizados con Log Analytics.</li>
-          <li><strong>Soporte y coordinación:</strong> casos N3 de Odoo/POS e integraciones; gestión de trabajo e incidentes con Jira y Jira Service Management, y procedimientos en Confluence.</li>
+          <li><strong>Desarrollo en Odoo:</strong> mejoras del punto de venta con Python, JavaScript y XML, y un módulo que reduce el consumo de memoria de los procesos.</li>
+          <li><strong>IA aplicada a soporte:</strong> agente en Microsoft Foundry basado en documentación interna, con casos de prueba. Está en etapa de pruebas.</li>
+          <li><strong>Soporte y coordinación:</strong> casos N3 de Odoo/POS e integraciones con Jira Service Management; colaboración en el modelo de soporte, capacitación a clientes y procedimientos en Confluence.</li>
         </ul>
         <div class="experience-case-links"><a class="text-link" href="proyectos/despliegues-aks.html">Ver caso de despliegues en AKS <span aria-hidden="true">→</span></a><a class="text-link" href="proyectos/automatizacion-costos-azure.html">Ver automatización Azure <span aria-hidden="true">→</span></a></div>
       </article>

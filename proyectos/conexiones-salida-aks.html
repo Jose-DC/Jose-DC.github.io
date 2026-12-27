@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Diagnóstico y corrección de un agotamiento de puertos de salida SNAT en Azure Kubernetes Service." />
+  <meta property="og:title" content="José Díaz | Conexiones fallidas en AKS: puertos de salida agotados" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://jose-dc.github.io/proyectos/conexiones-salida-aks.html" />
+  <meta property="og:image" content="https://jose-dc.github.io/assets/img/og/portafolio.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="627" />
+  <meta property="og:image:alt" content="Ventana de terminal Ubuntu con el nombre José Díaz, Cloud Operations y Soporte Cloud." />
+  <meta name="twitter:card" content="summary_large_image" />
+  <title>José Díaz | Conexiones fallidas en AKS: puertos de salida agotados</title>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" />
+  <link rel="stylesheet" href="../assets/styles.css?v=20261106-simple" />
+  <style>
+    .deployment-flow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; list-style: none; padding: 0; margin: 0; }
+    .deployment-flow li { position: relative; padding: 16px; border: 1px solid var(--line-strong); border-radius: 6px; background: var(--surface-soft); }
+    .deployment-flow strong { display: block; margin-bottom: 5px; color: var(--prompt); }
+    .deployment-flow span { display: block; font-size: 0.9rem; text-align: start; }
+    .deployment-flow li + li::before { content: ""; position: absolute; left: -14px; top: calc(50% - 3px); width: 6px; height: 6px; border-top: 1px solid var(--accent); border-right: 1px solid var(--accent); transform: rotate(45deg); }
+    .case-evidence { margin-top: 20px; }
+    @media (max-width: 760px) {
+      .deployment-flow { grid-template-columns: 1fr; gap: 14px; }
+      .deployment-flow li + li::before { top: -12px; left: 24px; transform: rotate(135deg); }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <nav class="nav" aria-label="Navegación principal">
+      <div class="nav-links">
+        <a href="../index.html">Inicio</a>
+        <a href="../experiencia.html">Experiencia</a>
+        <a href="../proyectos.html" aria-current="page">Proyectos</a>
+        <a href="../formacion.html">Formación</a>
+        <a href="../index.html#contacto">Contacto</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="doc-hero terminal">
+      <div class="terminal-bar" aria-hidden="true"><span class="terminal-title">jose@ubuntu: ~/proyectos/conexiones-salida-aks</span><span class="win-controls"><span>&#8211;</span><span>&#9633;</span><span class="win-close">&#215;</span></span></div>
+      <div class="terminal-body">
+        <p class="term-cmd"><span class="ps1" aria-hidden="true"><b>jose@ubuntu</b>:<i>~/proyectos/conexiones-salida-aks</i>$</span>cat README.md</p>
+        <p class="kicker">Caso de experiencia laboral</p>
+        <h1>Conexiones fallidas en AKS: puertos de salida agotados</h1>
+        <p class="lead">En noviembre de 2026, las comprobaciones web de un ambiente productivo empezaron a fallar de forma intermitente. El problema no estaba en las aplicaciones: el nodo que las alojaba se quedaba sin puertos para abrir conexiones hacia internet.</p>
+        <div class="project-actions doc-actions">
+          <a class="button secondary" href="../proyectos.html">Volver a proyectos</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="case-overview" aria-label="Resumen del caso">
+      <article><p class="eyebrow">Situación</p><h2>Problema</h2><p>Las fallas aparecían por momentos y se concentraban en las horas de mayor uso. La primera sospecha fue el proveedor de DNS y protección web.</p></article>
+      <article><p class="eyebrow">Causa</p><h2>Diagnóstico</h2><p>Las métricas del balanceador mostraron que un nodo llegaba a su límite de 1.024 puertos de salida. Las conexiones rechazadas coincidían con las horas de falla.</p></article>
+      <article><p class="eyebrow">Validación</p><h2>Resultado</h2><p>Amplié la asignación a 8.000 puertos por nodo. Las conexiones fallidas llegaron a cero y las comprobaciones web volvieron a responder.</p></article>
+    </section>
+
+    <section class="section" aria-labelledby="diag-title">
+      <div class="section-header compact-header">
+        <p class="kicker">Diagnóstico</p>
+        <h2 id="diag-title">Cómo llegué a la causa</h2>
+        <p>Un servicio puede verse sano desde dentro del clúster y aun así no lograr conectarse hacia afuera. Por eso comparé tres señales en la misma línea de tiempo.</p>
+      </div>
+      <figure class="diagram">
+        <ol class="deployment-flow" role="list">
+          <li><strong>Ubicar la falla</strong><span>Las comprobaciones fallidas salían siempre del mismo nodo.</span></li>
+          <li><strong>Mirar la salida</strong><span>Revisar los puertos SNAT usados y las conexiones rechazadas en el balanceador.</span></li>
+          <li><strong>Comparar horarios</strong><span>Los rechazos coincidían con las fallas y con el uso al límite.</span></li>
+          <li><strong>Descartar</strong><span>La coincidencia permitió descartar al proveedor externo como origen.</span></li>
+        </ol>
+        <figcaption>Recorrido del diagnóstico, sin datos del ambiente real.</figcaption>
+      </figure>
+    </section>
+
+    <section class="section" aria-labelledby="fix-title">
+      <div class="section-header compact-header">
+        <p class="kicker">Corrección</p>
+        <h2 id="fix-title">Ampliar los puertos por nodo</h2>
+        <p>AKS usaba la asignación automática. Antes de cambiarla calculé cuántos puertos admite la IP pública con el máximo de nodos: 5 nodos × 8.000 = 40.000, bajo el límite de 64.000. Así el cambio no necesitó otra IP.</p>
+      </div>
+      <pre class="command-block" data-label="Azure CLI · Datos de ejemplo"><code># Revisar la configuración de salida
+az aks show --resource-group "&lt;RESOURCE_GROUP&gt;" --name "&lt;CLUSTER&gt;" \
+  --query "networkProfile.loadBalancerProfile"
+
+# Asignar puertos por nodo
+az aks update --resource-group "&lt;RESOURCE_GROUP&gt;" --name "&lt;CLUSTER&gt;" \
+  --load-balancer-outbound-ports 8000
+
+# Volver a la asignación automática, si hace falta
+az aks update --resource-group "&lt;RESOURCE_GROUP&gt;" --name "&lt;CLUSTER&gt;" \
+  --load-balancer-outbound-ports 0</code></pre>
+    </section>
+
+    <section class="learning-section" aria-labelledby="check-title">
+      <div class="section-copy"><p class="kicker">Alcance y límites</p><h2 id="check-title">Qué se comprobó</h2></div>
+      <ul class="learning-list">
+        <li><strong>Asignación:</strong> las métricas confirmaron 8.000 puertos disponibles en cada nodo.</li>
+        <li><strong>Conexiones:</strong> las fallidas bajaron a cero minutos después del cambio.</li>
+        <li><strong>Servicios:</strong> todas las comprobaciones web respondieron y no hubo reinicios en los 15 minutos siguientes.</li>
+        <li><strong>Seguimiento:</strong> el uso de puertos seguía creciendo al cerrar el caso. Quedaron alertas de uso y de conexiones fallidas.</li>
+        <li><strong>Límite:</strong> ampliar puertos corrige la capacidad. No explica por sí solo por qué aumentó el uso.</li>
+      </ul>
+    </section>
+
+    <section class="learning-section" aria-labelledby="learn-title">
+      <div class="section-copy"><p class="kicker">Aprendizajes</p><h2 id="learn-title">Lo que me dejó este caso</h2></div>
+      <ul class="learning-list">
+        <li>Medir la salida a internet de un clúster, además de CPU, memoria y estado de los pods.</li>
+        <li>Buscar una coincidencia en el tiempo antes de culpar a un proveedor externo.</li>
+        <li>Calcular el límite de la IP antes de subir la asignación por nodo.</li>
+      </ul>
+    </section>
+
+    <section class="section" aria-label="Tecnologías aplicadas">
+      <div class="section-header compact-header"><p class="kicker">Herramientas</p><h2>Tecnologías aplicadas</h2></div>
+      <div class="core-tech-list"><span>AKS</span><span>Azure Load Balancer</span><span>Azure Monitor</span><span>Prometheus</span><span>Grafana</span><span>Bicep</span><span>Azure CLI</span></div>
+      <p class="case-evidence">Caso laboral anonimizado. La configuración y los registros de la empresa se mantienen privados.</p>
+    </section>
+  </main>
+  <footer class="site-footer"><p>&copy; 2026 José Díaz</p></footer>
+</body>
+</html>
