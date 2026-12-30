@@ -2653,3 +2653,16 @@ body, button { font-family: Ubuntu, system-ui, sans-serif; }
   max-width: 760px;
   margin-inline: auto;
 }
+
+/* Tarjetas sin gráficos: el texto usa todo el ancho y la grilla queda pareja. */
+@media (min-width: 901px) {
+  .project-list .project-content { display: block; }
+  .project-list .project-content > :not(.project-art) { grid-column: auto; }
+  .project-preview .project-teaser-card:first-child,
+  .project-preview .project-teaser-card:last-child { grid-column: auto; }
+  .project-teaser-card:last-child { grid-template-columns: none; column-gap: 0; align-content: start; }
+}
+@media (min-width: 901px) {
+  .project-list .project-content > * + * { margin-top: 14px; }
+  .project-list .project-content > .project-actions { margin-top: 22px; }
+}
